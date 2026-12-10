@@ -96,6 +96,7 @@
   .grid2 .k{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
   .grid2 .v{font-weight:600}
   .notes{font-size:.84rem;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:8px}
+  .note{font-size:.9rem;color:var(--muted);line-height:1.5;margin:2px 0 14px}
   .src{font-size:.78rem;color:var(--muted)}
   .src b{color:var(--ink)}
   .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
@@ -163,6 +164,24 @@
     <div id="chart"></div>
     <p>Precio viable más bajo encontrado en cada comprobación. Las descartadas (escalas de más de 8 h) no cuentan; los leads de Agoda sin confirmar tampoco.</p>
   </div>
+
+  <h2>Mejores por trayecto (solo ida y solo vuelta)</h2>
+  <p class="note">Trayectos sueltos: la suma de ida + vuelta puede salir más barata que un billete de ida y vuelta, pero son dos billetes separados. Si se cancela un trayecto, el otro no está protegido por el mismo billete.</p>
+  <section class="bests" id="oneway">
+    <article class="best">
+      <div class="dest">Solo ida</div>
+      <div class="price">—</div>
+      <div class="det">Sin datos aún.<br>Primeros precios en la comprobación de las 16:00 de hoy.</div>
+      <span class="tag">Pendiente</span>
+    </article>
+    <article class="best">
+      <div class="dest">Solo vuelta</div>
+      <div class="price">—</div>
+      <div class="det">Sin datos aún.<br>Primeros precios en la comprobación de las 16:00 de hoy.</div>
+      <span class="tag">Pendiente</span>
+    </article>
+  </section>
+  <p class="note" id="oneway-sum">Mejor suma ida + vuelta: sin datos aún. Solo se muestra cuando el par forma una estancia válida de 19 a 23 noches.</p>
 
   <h2>Todas las opciones</h2>
   <div class="filters">
