@@ -685,8 +685,9 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     if(!el||typeof L==="undefined"){ return; }
     el.innerHTML="";
     routeMap=L.map("map-real",{scrollWheelZoom:false}).setView([16.2,107.8],6);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:'© OpenStreetMap · © CARTO'}).addTo(routeMap);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:'© OpenStreetMap · © CARTO'}).addTo(routeMap);
     var pts=[[21.0278,105.8342],[18.7,105.7],[16.5,107.6],[16.0544,108.2022],[13.8,109.2],[12.2,109.2],[10.8,107.0],[10.8231,106.6297]];
+    L.polyline(pts,{color:"#FFFFFF",weight:7,opacity:0.9}).addTo(routeMap);
     L.polyline(pts,{color:"#B3402E",weight:4}).addTo(routeMap);
     var stops=[
       {c:[21.0278,105.8342],col:"#1E5C46",t:"<b>Hanói</b><br>Propuesta: 7 noches<br>BCN → HAN · 689 € Etihad"},
