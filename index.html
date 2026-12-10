@@ -117,11 +117,27 @@
     padding-top:8px;margin-top:10px}
   .opt-src{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--pencil);margin-top:8px}
   .empty{border:2px dashed var(--pencil);border-radius:10px;padding:26px;text-align:center;color:var(--pencil)}
-  /* Bottom bar */
-  .bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);
-    border-top:2px solid var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:10}
-  .bottombar .btn{margin-top:0;min-height:48px}
+  /* Bottom tab bar (app) */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);
+    border-top:2px solid var(--ink);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
+  .tab{min-height:56px;border:0;background:none;color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+    font-size:.68rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;cursor:pointer;padding:6px 2px}
+  .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-current="true"]{color:var(--rail)}
+  .tab:active{background:var(--paper)}
+  /* "Más" sheet */
+  .sheet{position:fixed;left:0;right:0;bottom:64px;background:var(--paper);border-top:2px solid var(--ink);
+    box-shadow:0 -4px 0 rgba(27,42,58,.15);z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+  .sheet h3{margin:0 0 4px;font-size:.95rem}
+  .sheet p{margin:0 0 10px;font-size:.84rem;color:var(--pencil)}
+  .sheet ul{list-style:none;margin:0;padding:0}
+  .sheet li{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-top:1px dashed var(--line);
+    font-size:.92rem;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--ink);
+    font-family:Archivo,system-ui,sans-serif;cursor:pointer}
+  .sheet li .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--pencil);
+    border:1.5px solid var(--pencil);padding:2px 6px;text-transform:uppercase;letter-spacing:.06em}
   footer{margin-top:34px;font-size:.82rem;line-height:1.55;color:var(--ink)}
   footer b{font-weight:700}
   @media (max-width:420px){.bests{grid-template-columns:1fr 1fr}}
@@ -339,9 +355,33 @@
   </footer>
 </div>
 
-<nav class="bottombar" aria-label="Acciones principales">
-  <button class="btn" type="button" id="go-flights">Ver vuelos</button>
-  <button class="btn ghost" type="button" id="share">Compartir</button>
+<div class="sheet" id="more-sheet" hidden>
+  <h3>M&aacute;s pantallas</h3>
+  <p>Estas pantallas a&uacute;n no est&aacute;n construidas. Cuando se decida cu&aacute;l sigue, aparecer&aacute; aqu&iacute;.</p>
+  <ul>
+    <li type="button" data-sheet-item>Mapa con ruta y tiempos <span class="tag">Pr&oacute;ximamente</span></li>
+    <li type="button" data-sheet-item>Planes y votos <span class="tag">Pr&oacute;ximamente</span></li>
+    <li type="button" data-sheet-item>Pa&iacute;ses vecinos <span class="tag">Pr&oacute;ximamente</span></li>
+    <li type="button" data-sheet-item>Gastos compartidos <span class="tag">Pr&oacute;ximamente</span></li>
+  </ul>
+</div>
+
+<nav class="tabbar" aria-label="Navegaci&oacute;n principal">
+  <button class="tab" type="button" id="nav-home" aria-current="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    Inicio</button>
+  <button class="tab" type="button" id="nav-flights">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v3.5a2 2 0 0 0 0 5V20H3v-3.5a2 2 0 0 0 0-5z"/><path d="M14 8v3M14 13v3" stroke-dasharray="2 2"/></svg>
+    Vuelos</button>
+  <button class="tab" type="button" id="nav-route">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+    Ruta</button>
+  <button class="tab" type="button" id="nav-share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>
+    <span id="share-label">Compartir</span></button>
+  <button class="tab" type="button" id="nav-more" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+    M&aacute;s</button>
 </nav>
 
 <script>
@@ -453,23 +493,53 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
   });
 });
 
-/* Bottom bar */
-document.getElementById("go-flights").addEventListener("click",function(){
-  document.getElementById("vuelos").scrollIntoView({behavior:"smooth"});
-});
-document.getElementById("share").addEventListener("click",function(){
-  var btn=document.getElementById("share");
-  function done(){ btn.textContent="Enlace copiado"; setTimeout(function(){ btn.textContent="Compartir"; }, 2000); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(location.href).then(done, function(){ fallback(); });
-  } else { fallback(); }
-  function fallback(){
-    var ta=document.createElement("textarea");
-    ta.value=location.href; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(e){}
-    document.body.removeChild(ta);
+/* Bottom tab bar */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var behavior=reduced?"auto":"smooth";
+  function setActive(btn){
+    document.querySelectorAll(".tab").forEach(function(t){ t.removeAttribute("aria-current"); });
+    if(btn) btn.setAttribute("aria-current","true");
   }
-});
+  function closeSheet(){
+    document.getElementById("more-sheet").hidden=true;
+    document.getElementById("nav-more").setAttribute("aria-expanded","false");
+  }
+  document.getElementById("nav-home").addEventListener("click",function(){
+    closeSheet(); setActive(this); window.scrollTo({top:0,behavior:behavior});
+  });
+  document.getElementById("nav-flights").addEventListener("click",function(){
+    closeSheet(); setActive(this);
+    document.getElementById("vuelos").scrollIntoView({behavior:behavior});
+  });
+  document.getElementById("nav-route").addEventListener("click",function(){
+    closeSheet(); setActive(this);
+    document.getElementById("itinerario").scrollIntoView({behavior:behavior});
+  });
+  document.getElementById("nav-share").addEventListener("click",function(){
+    var label=document.getElementById("share-label");
+    function done(){ label.textContent="Copiado"; setTimeout(function(){ label.textContent="Compartir"; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=location.href; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById("nav-more").addEventListener("click",function(){
+    var sheet=document.getElementById("more-sheet");
+    var open=sheet.hidden;
+    sheet.hidden=!open;
+    this.setAttribute("aria-expanded", open?"true":"false");
+    if(open) setActive(this);
+  });
+  document.querySelectorAll("[data-sheet-item]").forEach(function(item){
+    item.addEventListener("click",function(){ closeSheet(); });
+  });
+})();
 
 /* Chart: lowest viable price per check */
 (function(){
