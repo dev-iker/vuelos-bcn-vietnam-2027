@@ -3,169 +3,273 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Vuelos BCN–Vietnam junio-julio 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f2f6f7; --surface:#ffffff; --surface2:#e9f1f2; --ink:#12262b; --muted:#5b7076;
-    --line:#d7e2e4; --teal:#0e7c86; --teal-dark:#0a5a62; --amber:#e8a13a; --green:#1d9e6c;
-    --green-bg:#e2f5ec; --red:#d64545; --red-bg:#fdeaea; --amber-bg:#fdf1dc; --orange:#e07b2a;
-    --orange-bg:#fdeede; --grey-bg:#eceff0; --shadow:0 2px 10px rgba(10,50,58,.08);
-    --radius:16px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0c1a1e; --surface:#13262b; --surface2:#1a3037; --ink:#e8f1f2; --muted:#9db4b9;
-      --line:#27424a; --teal:#2fb3c0; --teal-dark:#7fd4dc; --amber:#f0b45a; --green:#3ecf8e;
-      --green-bg:#123528; --red:#ff7b7b; --red-bg:#3d1e1e; --amber-bg:#3a2d12; --orange:#f09a4e;
-      --orange-bg:#3a2712; --grey-bg:#22363c; --shadow:0 2px 10px rgba(0,0,0,.35);
-    }
+    --paper:#F4EFE6; --ticket:#FCF9F1; --ink:#1B2A3A; --pencil:#8A8D91;
+    --stamp:#B3402E; --green:#1E5C46; --line:#C9C2B2;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-  button,select,input{min-height:2.25rem;font:inherit}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
-  /* Hero */
-  .hero{background:linear-gradient(135deg,#0a5a62,#0e7c86 55%,#12919b);color:#fff;border-radius:0 0 28px 28px;
-    padding:28px 16px 26px;margin-bottom:22px}
-  .hero-in{max-width:1060px;margin:0 auto}
-  .hero .route{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:Sora,sans-serif}
-  .hero .code{font-size:clamp(2rem,7vw,3.2rem);font-weight:800;letter-spacing:.02em;line-height:1}
-  .hero .plane{flex:1;min-width:60px;display:flex;align-items:center;gap:6px;color:#bfe6ea}
-  .hero .plane .dash{flex:1;border-top:2px dashed rgba(255,255,255,.45)}
-  .hero h1{font-family:Sora,sans-serif;font-size:1.15rem;font-weight:700;margin:14px 0 4px}
-  .hero p{margin:0;color:#d7f0f2;font-size:.95rem;max-width:640px}
-  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;
-    border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600}
-  /* Stat cards */
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-  .stat .big{font-family:Sora,sans-serif;font-size:1.7rem;font-weight:800;color:var(--teal-dark)}
-  .stat .lbl{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.35}
-  .stat.goal .big{color:var(--amber)}
-  h2{font-family:Sora,sans-serif;font-size:1.25rem;margin:26px 0 12px}
-  /* Best cards */
-  .bests{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-  .best{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-  .best .dest{font-weight:700;font-size:.85rem;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.06em}
-  .best .price{font-family:Sora,sans-serif;font-size:2rem;font-weight:800;margin:4px 0 2px}
-  .best .price small{font-size:.9rem;color:var(--muted);font-weight:600}
-  .best .det{font-size:.88rem;color:var(--muted);line-height:1.45}
-  .best .tag{display:inline-block;margin-top:10px;background:var(--green-bg);color:var(--green);
-    font-size:.75rem;font-weight:700;border-radius:999px;padding:4px 10px}
-  .best .tag.warn{background:var(--amber-bg);color:var(--orange)}
+  body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    padding-bottom:96px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .pencil{font-family:Caveat,cursive;color:var(--pencil)}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 32px}
+  /* Masthead */
+  header{padding:22px 16px 6px;max-width:640px;margin:0 auto}
+  .route{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;letter-spacing:.02em}
+  h1{font-size:1.3rem;font-weight:800;margin:10px 0 6px;line-height:1.2}
+  header p{margin:0 0 6px;font-size:.92rem;line-height:1.5;color:var(--ink)}
+  .updated{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
+  h2{font-size:1.15rem;font-weight:800;margin:30px 0 12px}
+  .note{font-size:.9rem;line-height:1.5;color:var(--ink);margin:2px 0 14px}
+  /* Tickets */
+  .ticket{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;
+    position:relative;padding:14px 16px;margin:12px 0}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;
+    margin-top:-9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+  .ticket::before{left:-11px}
+  .ticket::after{right:-11px}
+  .ticket.blank{border-style:dashed;border-color:var(--pencil)}
+  .ticket.blank::before,.ticket.blank::after{border-color:var(--pencil)}
+  .t-kind{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em}
+  .t-route{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.05rem;margin:6px 0 2px}
+  .t-price{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:700;line-height:1.1}
+  .t-price.min{color:var(--stamp)}
+  .t-rows{font-family:"IBM Plex Mono",monospace;font-size:.84rem;line-height:1.6;margin-top:6px}
+  .t-rows .k{color:var(--pencil);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+  .t-note{font-family:Caveat,cursive;font-size:1.25rem;color:var(--pencil);margin:8px 0 0;line-height:1.25}
+  .t-sep{border-top:2px dashed var(--line);margin:10px 0 0;padding-top:10px}
+  .stamp{position:absolute;top:12px;right:14px;border:2.5px solid var(--stamp);color:var(--stamp);
+    font-weight:800;font-size:.8rem;letter-spacing:.12em;padding:4px 9px;border-radius:4px;
+    transform:rotate(-7deg);display:none;text-transform:uppercase;background:var(--ticket)}
+  .ticket.confirmed .stamp{display:block}
+  .ticket.confirmed{border-color:var(--green)}
+  /* Print animation: reveal top-to-bottom in steps, then drop into place */
+  @keyframes printReveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0% 0)}}
+  @keyframes dropIn{from{transform:translateY(-12px)}to{transform:translateY(0)}}
+  @keyframes stampIn{from{opacity:0;transform:rotate(-7deg) scale(1.6)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+  .ticket.printing .t-inner{animation:printReveal .8s steps(6) both,dropIn .3s .8s both}
+  .ticket.confirmed .stamp{animation:stampIn .2s both}
+  /* Buttons */
+  .btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;
+    border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--paper);
+    font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:12px}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  /* Journey line */
+  .journey{position:relative;margin-top:8px;padding-left:34px}
+  .journey::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--green)}
+  .stop{position:relative;padding:14px 0 2px}
+  .stop::before{content:"";position:absolute;left:-34px;top:18px;width:16px;height:16px;
+    border-radius:50%;background:var(--green);border:3px solid var(--paper);
+    outline:2px solid var(--green)}
+  .stop .city{font-weight:800;font-size:1.15rem}
+  .stop .sub{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
+  .journey .ticket{margin-left:0}
+  .local-note{font-family:Caveat,cursive;font-size:1.2rem;color:var(--pencil);margin:6px 0 0;line-height:1.3}
+  /* Bests */
+  .bests{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .best{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px}
+  .best .dest{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  .best .price{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:700}
+  .best .price.min{color:var(--stamp)}
+  .best .det{font-family:"IBM Plex Mono",monospace;font-size:.76rem;line-height:1.5;margin-top:4px}
+  .best .tag{display:inline-block;margin-top:8px;font-family:"IBM Plex Mono",monospace;
+    font-size:.7rem;font-weight:700;border:1.5px solid var(--green);color:var(--green);
+    border-radius:999px;padding:3px 9px}
+  .best .tag.warn{border-color:var(--stamp);color:var(--stamp)}
   /* Chart */
-  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-  .chart-card p{margin:6px 0 0;color:var(--muted);font-size:.85rem}
-  svg text{font-family:Inter,sans-serif}
-  /* Filters */
-  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-  .filters select,.filters input[type="search"]{border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    border-radius:10px;padding:0 10px}
-  .filters input[type="search"]{flex:1;min-width:150px}
-  .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
-    border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer;font-size:.88rem;font-weight:600;min-height:2.25rem}
-  .toggle input{width:20px;height:20px;accent-color:var(--teal)}
-  .count{color:var(--muted);font-size:.88rem;margin:0 0 10px}
-  /* Flight cards */
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
-    display:flex;flex-direction:column;gap:10px}
-  .card.cheap{border-color:var(--green);box-shadow:0 0 0 1px var(--green),var(--shadow)}
-  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .card .price{font-family:Sora,sans-serif;font-size:1.9rem;font-weight:800;line-height:1}
-  .card .price small{font-size:.8rem;color:var(--muted);font-weight:600}
-  .badge{font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
-  .b-viable{background:var(--green-bg);color:var(--green)}
-  .b-descartada{background:var(--red-bg);color:var(--red)}
-  .b-lead{background:var(--amber-bg);color:var(--orange)}
-  .b-excepcion,.b-limite{background:var(--orange-bg);color:var(--orange)}
-  .b-revisar{background:var(--grey-bg);color:var(--muted)}
-  .route-line{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.02rem}
-  .route-line .arr{color:var(--teal);flex:1;display:flex;align-items:center;gap:6px}
-  .route-line .arr::before,.route-line .arr::after{content:"";flex:1;border-top:2px dashed var(--line)}
-  .dates{color:var(--muted);font-size:.88rem}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.86rem}
-  .grid2 .k{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-  .grid2 .v{font-weight:600}
-  .notes{font-size:.84rem;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:8px}
-  .note{font-size:.9rem;color:var(--muted);line-height:1.5;margin:2px 0 14px}
-  .src{font-size:.78rem;color:var(--muted)}
-  .src b{color:var(--ink)}
-  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
-  footer{margin-top:34px;color:var(--muted);font-size:.82rem;line-height:1.55}
-  footer b{color:var(--ink)}
-  @media (max-width:560px){ .cards{grid-template-columns:1fr} .grid2{grid-template-columns:1fr 1fr} }
+  .chart-card{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;padding:14px}
+  .chart-card p{margin:8px 0 0;font-size:.85rem;line-height:1.5;color:var(--ink)}
+  svg text{font-family:"IBM Plex Mono",monospace}
+  /* Pills */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .pill{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);
+    background:transparent;color:var(--ink);font-family:Archivo,sans-serif;font-weight:700;
+    font-size:.88rem;cursor:pointer}
+  .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .count{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--ink);margin:0 0 12px}
+  .opt{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;padding:14px 16px;
+    margin:0 0 12px;position:relative}
+  .opt.cheap{border-color:var(--green)}
+  .opt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .opt .price{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:700;line-height:1}
+  .opt .price small{font-size:.75rem;color:var(--pencil);font-weight:500}
+  .badge{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;border-radius:999px;
+    padding:5px 10px;white-space:nowrap;border:1.5px solid}
+  .b-viable{border-color:var(--green);color:var(--green)}
+  .b-descartada{border-color:var(--stamp);color:var(--stamp)}
+  .b-lead{border-color:var(--ink);color:var(--ink)}
+  .b-excepcion,.b-limite{border-color:var(--ink);color:var(--ink)}
+  .b-revisar{border-color:var(--pencil);color:var(--pencil)}
+  .opt-route{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem;margin:8px 0 2px}
+  .opt-dates{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--ink)}
+  .opt-grid{font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.55;margin-top:8px}
+  .opt-grid .k{color:var(--pencil);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+  .opt-notes{font-size:.84rem;line-height:1.45;color:var(--ink);border-top:2px dashed var(--line);
+    padding-top:8px;margin-top:10px}
+  .opt-src{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--pencil);margin-top:8px}
+  .empty{border:2px dashed var(--pencil);border-radius:10px;padding:26px;text-align:center;color:var(--pencil)}
+  /* Bottom bar */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);
+    border-top:2px solid var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:10}
+  .bottombar .btn{margin-top:0;min-height:48px}
+  footer{margin-top:34px;font-size:.82rem;line-height:1.55;color:var(--ink)}
+  footer b{font-weight:700}
+  @media (max-width:420px){.bests{grid-template-columns:1fr 1fr}}
+  @media (prefers-reduced-motion: reduce){
+    .ticket.printing .t-inner,.ticket.confirmed .stamp{animation:none}
+  }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <div class="route">
-      <span class="code">BCN</span>
-      <span class="plane"><span class="dash"></span>✈<span class="dash"></span></span>
-      <span class="code">HAN · SGN · DAD</span>
-    </div>
-    <h1>Vuelos Barcelona → Vietnam · junio-julio 2027</h1>
-    <p>Seguimiento de precios para el viaje: ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de 19 a 23 noches, 1 adulto en turista. Se comprueba seis veces al día en Skyscanner, Google Flights, Kayak y Agoda.</p>
-    <div class="meta">
-      <span class="chip">🎯 Objetivo: 400–500 €</span>
-      <span class="chip">🟢 Verde = menos de 750 €</span>
-      <span class="chip">Actualizado: 10 dic 2026, 13:55</span>
-    </div>
-  </div>
+<header>
+  <div class="route">BCN &rarr; HAN &middot; SGN &middot; DAD</div>
+  <h1>Vuelos Barcelona &rarr; Vietnam &middot; junio-julio 2027</h1>
+  <p>El viaje, de norte a sur: ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de 19 a 23 noches, 1 adulto en turista. Precios comprobados seis veces al d&iacute;a en Skyscanner, Google Flights, Kayak y Agoda.</p>
+  <p class="updated">Actualizado: 10 dic 2026, 13:55</p>
 </header>
 
 <div class="wrap">
-  <section class="stats" aria-label="Resumen">
-    <div class="stat"><div class="big">693 €</div><div class="lbl">Mínimo histórico <b>viable</b> — China Eastern a Hanói, 29 jun → 20 jul</div></div>
-    <div class="stat"><div class="big">681 €</div><div class="lbl">Precio más bajo absoluto — a Ho Chi Minh, pero con escalas de ~17 h (excepción)</div></div>
-    <div class="stat"><div class="big">82</div><div class="lbl">Opciones registradas entre el 9 y el 10 de diciembre de 2026</div></div>
-    <div class="stat goal"><div class="big">+193 €</div><div class="lbl">Es lo que falta para el objetivo de 500 €. Todavía no se ha alcanzado.</div></div>
+  <section class="ticket" aria-label="Resumen">
+    <div class="t-inner">
+      <div class="t-kind">Billete &middot; Resumen del viaje</div>
+      <div class="t-rows">
+        <div><span class="k">M&iacute;nimo viable</span><br><span class="t-price min">693 &euro;</span> &mdash; China Eastern a Han&oacute;i, 29 jun &rarr; 20 jul</div>
+        <div style="margin-top:8px"><span class="k">Precio m&aacute;s bajo absoluto</span><br><b>681 &euro;</b> &mdash; a Ho Chi Minh, con escalas de ~17 h (excepci&oacute;n)</div>
+        <div style="margin-top:8px"><span class="k">Opciones registradas</span><br><b>82</b> &mdash; entre el 9 y el 10 de diciembre de 2026</div>
+        <div style="margin-top:8px"><span class="k">Objetivo 400&ndash;500 &euro;</span><br><b>+193 &euro;</b> &mdash; todav&iacute;a no se ha alcanzado</div>
+      </div>
+    </div>
   </section>
+
+  <h2>Itinerario</h2>
+  <div class="journey" id="itinerario">
+    <div class="stop"><div class="city">Barcelona</div><div class="sub">SALIDA &middot; 29 JUN 2027</div></div>
+
+    <article class="ticket" data-leg="bcn-han">
+      <div class="t-inner">
+        <span class="stamp">Reservado</span>
+        <div class="t-kind">Vuelo &middot; Ida</div>
+        <div class="t-route">BCN &rarr; HAN</div>
+        <div class="t-price min">693 &euro;</div>
+        <div class="t-rows">
+          <div><span class="k">Aerol&iacute;nea</span><br>CHINA EASTERN AIRLINES</div>
+          <div><span class="k">Fechas</span><br>29 JUN 2027 &rarr; 20 JUL 2027 &middot; 21 NOCHES</div>
+          <div><span class="k">Escala</span><br>1 &middot; SHANGH&Aacute;I (CHINA) &middot; 5 H 55 MIN</div>
+          <div><span class="k">Duraci&oacute;n ida</span><br>22 H 05 MIN</div>
+          <div><span class="k">Visto en</span><br>KAYAK &middot; 10 DIC 2026</div>
+        </div>
+        <p class="t-note">sin confirmar &mdash; propuesta, no reservado todav&iacute;a</p>
+        <button class="btn" type="button" data-confirm="bcn-han">Confirmar plan</button>
+      </div>
+    </article>
+
+    <div class="stop"><div class="city">Han&oacute;i</div><div class="sub">NORTE &middot; LLEGADA 29 JUN 2027</div></div>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Alojamiento &middot; Han&oacute;i</div>
+        <p class="t-note">Alojamiento &mdash; sin decidir</p>
+      </div>
+    </article>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Vuelo interno &middot; Han&oacute;i &rarr; Da Nang</div>
+        <p class="t-note">Sin datos a&uacute;n &mdash; vuelo interno sin buscar todav&iacute;a</p>
+      </div>
+    </article>
+
+    <div class="stop"><div class="city">Da Nang</div><div class="sub">CENTRO &middot; FECHAS SIN DECIDIR</div></div>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Alojamiento &middot; Da Nang</div>
+        <p class="t-note">Alojamiento &mdash; sin decidir</p>
+      </div>
+    </article>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Vuelo interno &middot; Da Nang &rarr; Ho Chi Minh</div>
+        <p class="t-note">Sin datos a&uacute;n &mdash; vuelo interno sin buscar todav&iacute;a</p>
+      </div>
+    </article>
+
+    <div class="stop"><div class="city">Ho Chi Minh</div><div class="sub">SUR &middot; FECHAS SIN DECIDIR</div></div>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Alojamiento &middot; Ho Chi Minh</div>
+        <p class="t-note">Alojamiento &mdash; sin decidir</p>
+      </div>
+    </article>
+
+    <article class="ticket" data-leg="sgn-bcn">
+      <div class="t-inner">
+        <span class="stamp">Reservado</span>
+        <div class="t-kind">Vuelo &middot; Vuelta (propuesta open-jaw)</div>
+        <div class="t-route">SGN &rarr; BCN</div>
+        <div class="t-price">816 &euro; <span style="font-size:.8rem;color:var(--pencil)">total open-jaw</span></div>
+        <div class="t-rows">
+          <div><span class="k">Aerol&iacute;neas</span><br>IBERIA + SINGAPORE AIRLINES</div>
+          <div><span class="k">Ruta</span><br>BCN&ndash;HAN / SGN&ndash;BCN &middot; 29 JUN &rarr; 20 JUL 2027 &middot; 21 NOCHES</div>
+          <div><span class="k">Vuelta</span><br>V&Iacute;A SINGAPUR &middot; 0 H 55 MIN</div>
+          <div><span class="k">Visto en</span><br>KAYAK &middot; 10 DIC 2026</div>
+        </div>
+        <p class="t-note">sin confirmar &mdash; propuesta, no reservado todav&iacute;a</p>
+        <button class="btn" type="button" data-confirm="sgn-bcn">Confirmar plan</button>
+      </div>
+    </article>
+
+    <div class="stop"><div class="city">Barcelona</div><div class="sub">VUELTA &middot; 20 JUL 2027</div></div>
+  </div>
+  <p class="local-note">La marca de confirmado es solo local, para organizaros: no es una reserva real.</p>
 
   <h2>Lo mejor de cada destino</h2>
   <section class="bests">
     <article class="best">
-      <div class="dest">Hanói</div>
-      <div class="price">693 €</div>
-      <div class="det">China Eastern Airlines · BCN–HAN–BCN<br>29 jun → 20 jul 2027 · 21 noches<br>1 escala en Shanghái (China), 5 h 55 min · ida 22 h 05 min</div>
-      <span class="tag">La opción a batir</span>
+      <div class="dest">Han&oacute;i</div>
+      <div class="price min">693 &euro;</div>
+      <div class="det">China Eastern Airlines &middot; BCN&ndash;HAN&ndash;BCN<br>29 jun &rarr; 20 jul 2027 &middot; 21 noches<br>1 escala en Shangh&aacute;i (China), 5 h 55 min &middot; ida 22 h 05 min</div>
+      <span class="tag">La opci&oacute;n a batir</span>
     </article>
     <article class="best">
       <div class="dest">Ho Chi Minh</div>
-      <div class="price">882 €</div>
-      <div class="det">Cathay Pacific · BCN–SGN–BCN<br>3 jul → 24 jul 2027 · 21 noches<br>1 escala en Hong Kong (China) · ida 16 h 05 min</div>
+      <div class="price">882 &euro;</div>
+      <div class="det">Cathay Pacific &middot; BCN&ndash;SGN&ndash;BCN<br>3 jul &rarr; 24 jul 2027 &middot; 21 noches<br>1 escala en Hong Kong (China) &middot; ida 16 h 05 min</div>
       <span class="tag">Mejor viable</span>
     </article>
     <article class="best">
       <div class="dest">Da Nang</div>
-      <div class="price">1.088 €</div>
-      <div class="det">Varias aerolíneas · BCN–DAD–BCN<br>1 jul → 22 jul 2027 · 21 noches<br>Escalas en París (Francia) y Hanói (Vietnam)</div>
+      <div class="price">1.088 &euro;</div>
+      <div class="det">Varias aerol&iacute;neas &middot; BCN&ndash;DAD&ndash;BCN<br>1 jul &rarr; 22 jul 2027 &middot; 21 noches<br>Escalas en Par&iacute;s (Francia) y Han&oacute;i (Vietnam)</div>
       <span class="tag warn">Sigue caro</span>
     </article>
     <article class="best">
       <div class="dest">Open-jaw</div>
-      <div class="price">816 €</div>
-      <div class="det">Iberia + Singapore Airlines · BCN–HAN / SGN–BCN<br>29 jun → 20 jul 2027 · 21 noches<br>Ida vía Doha (Catar) · vuelta vía Singapur</div>
+      <div class="price">816 &euro;</div>
+      <div class="det">Iberia + Singapore Airlines &middot; BCN&ndash;HAN / SGN&ndash;BCN<br>29 jun &rarr; 20 jul 2027 &middot; 21 noches<br>Ida v&iacute;a Doha (Catar) &middot; vuelta v&iacute;a Singapur</div>
       <span class="tag warn">Por revisar</span>
     </article>
   </section>
 
-  <h2>Cómo va el mínimo viable</h2>
+  <h2>C&oacute;mo va el m&iacute;nimo viable</h2>
   <div class="chart-card">
     <div id="chart"></div>
-    <p>Precio viable más bajo encontrado en cada comprobación. Las descartadas (escalas de más de 8 h) no cuentan; los leads de Agoda sin confirmar tampoco.</p>
+    <p>Precio viable m&aacute;s bajo encontrado en cada comprobaci&oacute;n. Las descartadas (escalas de m&aacute;s de 8 h) no cuentan; los leads de Agoda sin confirmar tampoco.</p>
   </div>
 
-  <h2>Mejores por trayecto (solo ida y solo vuelta)</h2>
+<h2>Mejores por trayecto (solo ida y solo vuelta)</h2>
   <p class="note">Trayectos sueltos: la suma de ida + vuelta puede salir más barata que un billete de ida y vuelta, pero son dos billetes separados. Si se cancela un trayecto, el otro no está protegido por el mismo billete.</p>
   <section class="bests" id="oneway">
     <article class="best">
@@ -183,35 +287,35 @@
   </section>
   <p class="note" id="oneway-sum">Mejor suma ida + vuelta: sin datos aún. Solo se muestra cuando el par forma una estancia válida de 19 a 23 noches.</p>
 
-  <h2>Todas las opciones</h2>
-  <div class="filters">
-    <select id="f-dest" aria-label="Destino">
-      <option value="">Todos los destinos</option>
-      <option>Hanói</option><option>Ho Chi Minh</option><option>Da Nang</option><option>Open-jaw</option>
-    </select>
-    <select id="f-estado" aria-label="Estado">
-      <option value="">Todos los estados</option>
-      <option>Viable</option><option>Lead por confirmar</option><option>Descartada</option>
-      <option>Excepción por ahorro</option><option>Caso límite</option><option>Por revisar</option>
-    </select>
-    <select id="f-orden" aria-label="Ordenar por">
-      <option value="precio">Precio: de menor a mayor</option>
-      <option value="precio-desc">Precio: de mayor a menor</option>
-      <option value="duracion">Duración de ida: más corta</option>
-      <option value="reciente">Más recientes primero</option>
-    </select>
-    <label class="toggle"><input type="checkbox" id="f-baratos" /> Solo &lt; 750 €</label>
-    <input type="search" id="f-q" placeholder="Buscar aerolínea, escala, web…" aria-label="Buscar" />
+  <h2 id="vuelos">Todas las opciones</h2>
+  <div class="pills" id="pills-dest" role="group" aria-label="Filtrar por destino">
+    <button type="button" class="pill" data-dest="" aria-pressed="true">Todos</button>
+    <button type="button" class="pill" data-dest="Hanói" aria-pressed="false">Han&oacute;i</button>
+    <button type="button" class="pill" data-dest="Ho Chi Minh" aria-pressed="false">Ho Chi Minh</button>
+    <button type="button" class="pill" data-dest="Da Nang" aria-pressed="false">Da Nang</button>
+    <button type="button" class="pill" data-dest="Open-jaw" aria-pressed="false">Open-jaw</button>
+  </div>
+  <div class="pills" id="pills-estado" role="group" aria-label="Filtrar por estado">
+    <button type="button" class="pill" data-estado="" aria-pressed="true">Todos</button>
+    <button type="button" class="pill" data-estado="Viable" aria-pressed="false">Viable</button>
+    <button type="button" class="pill" data-estado="cheap" aria-pressed="false">Menos de 750 &euro;</button>
+    <button type="button" class="pill" data-estado="Lead por confirmar" aria-pressed="false">Lead por confirmar</button>
   </div>
   <p class="count" id="count"></p>
-  <section class="cards" id="cards"></section>
-  <div class="empty" id="empty" hidden>Ninguna opción coincide con esos filtros. Prueba a quitar alguno.</div>
+  <section id="cards" aria-live="polite"></section>
+  <div class="empty" id="empty" hidden>Ninguna opci&oacute;n coincide con esos filtros. Prueba a quitar alguno.</div>
+  <button class="btn ghost" type="button" id="more">Ver m&aacute;s (5)</button>
 
   <footer>
-    <p><b>Cómo se decide el estado de cada opción:</b> <b>Viable</b> cumple los criterios (máximo 2 escalas y ninguna escala de más de 8 h). <b>Descartada</b> los incumple sin compensar. <b>Lead por confirmar</b> es un precio visto en Agoda que aún no se ha confirmado en vivo. <b>Excepción por ahorro</b> tiene una escala larga pero ahorra más de 150 €. Las duraciones de escala y de la vuelta solo aparecen cuando la web consultada las daba; donde no, simplemente no se muestran.</p>
+    <p><b>C&oacute;mo se decide el estado de cada opci&oacute;n:</b> <b>Viable</b> cumple los criterios (m&aacute;ximo 2 escalas y ninguna escala de m&aacute;s de 8 h). <b>Descartada</b> los incumple sin compensar. <b>Lead por confirmar</b> es un precio visto en Agoda que a&uacute;n no se ha confirmado en vivo. <b>Excepci&oacute;n por ahorro</b> tiene una escala larga pero ahorra m&aacute;s de 150 &euro;. Las duraciones de escala y de la vuelta solo aparecen cuando la web consultada las daba; donde no, simplemente no se muestran.</p>
     <p>Datos de las comprobaciones del 9 y 10 de diciembre de 2026 (Skyscanner, Google Flights, Kayak y Agoda). Los precios son los vistos en el momento de cada consulta y pueden haber cambiado.</p>
   </footer>
 </div>
+
+<nav class="bottombar" aria-label="Acciones principales">
+  <button class="btn" type="button" id="go-flights">Ver vuelos</button>
+  <button class="btn ghost" type="button" id="share">Compartir</button>
+</nav>
 
 <script>
 var DATA = [["2026-12-09 22:20 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 838, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), ahorro solo 31 € vs Etihad 807 €"], ["2026-12-09 22:20 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-01", "2027-07-22", 21, 853, "Etihad Airways", 1, "1 h 45 min", null, "14 h 55 min", null, "Viable", "Mismo itinerario que Skyscanner 807 €; escala Abu Dabi 1 h 45 min"], ["2026-12-09 22:19 CET", "Skyscanner", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 794, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), ahorro solo 13 € vs Etihad 807 €"], ["2026-12-09 22:19 CET", "Skyscanner", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 795, "Qatar Airways", 1, "10 h 15 min", "10 h 40 min", "23 h 40 min", null, "Descartada", "Descartada: escala ida 10 h 15 min y vuelta 10 h 40 min"], ["2026-12-09 22:19 CET", "Skyscanner", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-01", "2027-07-22", 21, 807, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Viable", "Mejor viable. Escala Abu Dabi 1 h 45 min ida / 1 h 50 min vuelta. Vendedor Trip.com, equipaje facturado no incluido en esa opción"], ["2026-12-09 22:19 CET", "Skyscanner", "Hanói", "BCN-HAN-BCN", "Varsovia, Polonia", "Varsovia, Polonia", "2027-07-01", "2027-07-22", 21, 1063, "LOT", 1, "18 h 05 min", "17 h 50 min", "31 h 35 min", null, "Descartada", "Descartada: escala Varsovia 18 h 05 min ida / 17 h 50 min vuelta"], ["2026-12-09 22:19 CET", "Skyscanner", "Hanói", "BCN-HAN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-01", "2027-07-22", 21, 1165, "Turkish Airlines", 1, null, null, "15 h 20 min", "15 h 50 min", "Por revisar", "Vuelta 15 h 50 min. Detalle de vuelos no extraído en esta ejecución"], ["2026-12-09 22:20 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-01", "2027-07-22", 21, 903, "Turkish Airlines", 1, "9 h 15 min", null, "22 h 55 min", null, "Descartada", "Descartada: escala ida Estambul 9 h 15 min (>8 h), ahorro solo 58 € vs BA+Vietnam 961 €"], ["2026-12-09 22:20 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-01", "2027-07-22", 21, 932, "Cathay Pacific", 1, "8 h 35 min", "26 h 40 min", "23 h 20 min", null, "Descartada", "Descartada: escala ida Hong Kong 8 h 35 min y vuelta 26 h 40 min"], ["2026-12-09 22:20 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Londres, Reino Unido", "Londres, Reino Unido", "2027-07-01", "2027-07-22", 21, 961, "British Airways + Vietnam Airlines", 1, "2 h 40 min", "2 h 35 min", "17 h 45 min", null, "Viable", "Mejor viable a SGN. Escala Londres 2 h 40 min ida / 2 h 35 min vuelta"], ["2026-12-09 22:20 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-01", "2027-07-22", 21, 1085, "Turkish Airlines", 1, "2 h 20 min", "3 h 15 min", "15 h 50 min", null, "Viable", "Viable. Escala Estambul 2 h 20 min ida / 3 h 15 min vuelta. Ecofly sin maleta facturada"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-24", 21, 867, "Cathay Pacific", 1, "1 h 20 min", "2 h 40 min", "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Escala Hong Kong 1 h 20 ida / 2 h 40 vuelta"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-23", 20, 867, "Cathay Pacific", 1, null, null, "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-06-27", "2027-07-16", 19, 867, "Cathay Pacific", 1, null, null, "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-06-28", "2027-07-17", 19, 867, "Cathay Pacific", 1, null, null, "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-06-28", "2027-07-21", 23, 867, "Cathay Pacific", 1, null, null, "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-06-27", "2027-07-17", 20, 903, "Turkish Airlines", 1, "2 h 20 min", "3 h 15 min", "15 h 50 min", null, "Lead por confirmar", "Agoda lead. Escala Estambul 2 h 20 ida / 3 h 15 vuelta"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-06-29", "2027-07-18", 19, 913, "Turkish Airlines", 1, null, null, "15 h 50 min", null, "Lead por confirmar", "Agoda lead"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "París, Francia", "París, Francia", "2027-06-29", "2027-07-20", 21, 914, "Vietnam Airlines", 1, "3 h 35 min", null, "17 h 50 min", null, "Lead por confirmar", "Agoda lead. Escala París CDG 3 h 35 ida"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-28", "2027-07-19", 21, 934, "Qatar Airways", 1, "2 h 10 min", null, "16 h 15 min", null, "Lead por confirmar", "Agoda lead. Escala Doha 2 h 10 ida"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-05", "2027-07-26", 21, 969, "Turkish Airlines", 1, null, null, "20 h 30 min", null, "Lead por confirmar", "Agoda lead"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-08", "2027-07-29", 21, 983, "Turkish Airlines", 1, null, null, "20 h 30 min", null, "Lead por confirmar", "Agoda lead"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Shanghái, China", "Shanghái, China", "2027-07-01", "2027-07-22", 21, 823, "China Eastern", 1, "16 h 48 min", null, "33 h 40 min", null, "Descartada", "Descartada: escala Shanghái 16,8 h, ahorro 138 € vs 961 € (<150 €)"], ["2026-12-09 22:25-22:40 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-01", "2027-07-22", 21, 887, "Turkish Airlines", 1, "9 h 15 min", null, "27 h 30 min", null, "Descartada", "Descartada: escala Estambul 9 h 15 ida"], ["2026-12-10 08:45-08:55 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 798, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), ahorro solo 16 € vs Etihad 814 €. Página al 75 % completado"], ["2026-12-10 08:45-08:55 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-01", "2027-07-22", 21, 814, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Viable", "Mejor viable hoy. Escala Abu Dabi 1 h 45 min ida / 1 h 50 min vuelta. Economy Basic. Mínimo histórico 807 € sigue vigente (+7 €)"], ["2026-12-10 08:45-08:55 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 838, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), ahorro 15 € vs Etihad 853 €"], ["2026-12-10 08:45-08:55 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-01", "2027-07-22", 21, 853, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Viable", "Viable en vivo. Escala Abu Dabi 1 h 45 min ida / 1 h 50 min vuelta"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-01", "2027-07-22", 21, 826, "Etihad Airways", 1, null, null, "14 h 55 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo (Google Flights 853 €, Kayak 814 €)"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 818, "Qatar Airways", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Escala Doha 3 h 35 min ida / 4 h 00 min vuelta"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-01", "2027-07-22", 21, 784, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), ahorro 42 € vs Etihad 826 € lead"], ["2026-12-10 08:45-08:55 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-24", 21, 908, "Cathay Pacific", 1, "1 h 20 min", "2 h 40 min", "16 h 05 min", null, "Viable", "Mejor viable a SGN en vivo. Escala Hong Kong 1 h 20 min ida / 2 h 40 min vuelta"], ["2026-12-10 08:45-08:55 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Madrid, España; Fráncfort, Alemania", "Fráncfort, Alemania", "2027-07-03", "2027-07-24", 21, 1077, "Air Europa + Vietnam Airlines", 2, "9 h 05 min", "12 h 25 min", "27 h 10 min", null, "Descartada", "Descartada: 2 escalas, escala Madrid 9 h 05 min ida y Frankfurt 12 h 25 min vuelta"], ["2026-12-10 08:45-08:55 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-03", "2027-07-24", 21, 1415, "Turkish Airlines", 1, "2 h 20 min", "3 h 15 min", "15 h 50 min", null, "Viable", "Viable. Escala Estambul 2 h 20 min ida / 3 h 15 min vuelta. Ecofly sin maleta facturada"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-06-27", "2027-07-16", 19, 867, "Cathay Pacific", 1, null, null, "16 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Mismo precio que ayer"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-06-27", "2027-07-16", 19, 961, "Turkish Airlines", 1, null, null, "15 h 50 min", null, "Lead por confirmar", "Agoda lead"], ["2026-12-10 08:45-08:55 CET", "Agoda", "Da Nang", "BCN-DAD-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-01", "2027-07-22", 21, 1246, "Cathay Pacific", 1, null, null, "15 h 20 min", null, "Lead por confirmar", "Agoda lead. DAD sigue muy por encima de HAN/SGN"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-29", "2027-07-20", 21, 682, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Escalas Shanghái PVG 5 h 55 min ida / 1 h 50 min vuelta. Si se confirma, NUEVO MÍNIMO (mín. histórico 807 €)"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 736, "Qatar Airways", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h), sin ahorro frente a China Eastern 682 € viable"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-02", "2027-07-23", 21, 897, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Escala Abu Dabi 1 h 45 min ida / 1 h 50 min vuelta"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-05", "2027-07-26", 21, 829, "Etihad Airways", 1, "2 h 05 min", "1 h 50 min", "15 h 15 min", null, "Lead por confirmar", "Agoda lead, confirmar en vivo. Escala Abu Dabi 2 h 05 min ida / 1 h 50 min vuelta"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-30", "2027-07-21", 21, 1010, "Qatar Airways", 1, "2 h 10 min", "2 h 35 min", "16 h 15 min", null, "Lead por confirmar", "Agoda lead. Escala Doha 2 h 10 min ida / 2 h 35 min vuelta"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-04", "2027-07-25", 21, 1128, "Qatar Airways", 1, "3 h 20 min", "2 h 35 min", "17 h 25 min", null, "Lead por confirmar", "Agoda lead. Escala Doha 3 h 20 min ida / 2 h 35 min vuelta"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-06", "2027-07-27", 21, 1047, "Qatar Airways", 1, "2 h 10 min", "2 h 35 min", "16 h 15 min", null, "Lead por confirmar", "Agoda lead. Escala Doha 2 h 10 min ida / 2 h 35 min vuelta"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-06", "2027-07-27", 21, 896, "Turkish Airlines", 1, "13 h 45 min", null, "27 h 30 min", null, "Caso límite", "Caso límite: escala ida Estambul 13 h 45 min (>8 h), ahorra 151 € vs Qatar 1047 € (umbral 150 €). Pendiente confirmar en vivo"], ["2026-12-10 11:00-11:15 CET", "Agoda", "Da Nang", "BCN-DAD-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-24", 21, 1326, "Cathay Pacific", 1, "1 h 25 min", "3 h 35 min", "15 h 20 min", null, "Lead por confirmar", "Agoda lead. Escala Hong Kong 1 h 25 min ida / 3 h 35 min vuelta. DAD sigue muy por encima de HAN/SGN"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 832, "Qatar Airways", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Viable", "Viable en vivo. Escala Doha 3 h 35 min ida / 4 h 00 min vuelta"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 867, "Qatar Airways + Iberia", 1, "2 h 55 min", null, "16 h 20 min", null, "Viable", "Viable en vivo. Escala Doha 2 h 55 min ida"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-06-29", "2027-07-20", 21, 928, "Etihad Airways (operado por Avianca)", 1, "1 h 45 min", null, "14 h 55 min", null, "Viable", "Viable en vivo. Escala Abu Dabi 1 h 45 min ida"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 788, "Qatar Airways + Iberia", 1, "10 h 15 min", null, "23 h 40 min", null, "Descartada", "Descartada: escala ida Doha 10 h 15 min (>8 h)"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-05", "2027-07-26", 21, 853, "Etihad Airways", 1, "2 h 05 min", "1 h 50 min", "15 h 15 min", null, "Viable", "Viable en vivo. Escala Abu Dabi 2 h 05 min ida / 1 h 50 min vuelta"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-05", "2027-07-26", 21, 948, "Qatar Airways + Iberia", 1, "3 h 35 min", null, "17 h 00 min", null, "Viable", "Viable en vivo. Escala Doha 3 h 35 min ida"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-05", "2027-07-26", 21, 1032, "Turkish Airlines", 1, "7 h 05 min", null, "20 h 00 min", null, "Viable", "Viable en vivo. Escala Estambul 7 h 05 min ida (larga pero <8 h)"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-24", 21, 908, "Cathay Pacific", 1, "1 h 20 min", "2 h 40 min", "16 h 05 min", null, "Viable", "Viable en vivo. Escala Hong Kong 1 h 20 min ida / 2 h 40 min vuelta. Igual que esta mañana"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-07-03", "2027-07-24", 21, 1119, "Turkish Airlines", 1, "6 h 50 min", null, "20 h 30 min", null, "Viable", "Viable en vivo. Escala Estambul 6 h 50 min ida"], ["2026-12-10 11:03-11:06 CET", "Google Flights", "Ho Chi Minh", "BCN-SGN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-03", "2027-07-24", 21, 1199, "Qatar Airways + Iberia", 1, "2 h 10 min", null, "16 h 15 min", null, "Viable", "Viable en vivo. Escala Doha 2 h 10 min ida"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-29", "2027-07-20", 21, 693, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "NUEVO MÍNIMO. Confirma en vivo el lead de Agoda (682 €). Escalas Shanghái PVG 5 h 55 min ida / 1 h 50 min vuelta"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 785, "Qatar Airways", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Viable", "Viable en vivo. Escala Doha 3 h 35 min ida / 4 h 00 min vuelta"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 817, "Iberia", 1, "3 h 35 min", "3 h 30 min", "17 h 00 min", null, "Viable", "Viable en vivo. Escala Doha 3 h 35 min ida / 3 h 30 min vuelta"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-29", "2027-07-20", 21, 686, "China Eastern Airlines", 1, "5 h 55 min", "18 h 05 min", "22 h 05 min", "34 h 45 min", "Descartada", "Descartada: escala de vuelta en PVG 18 h 05 min (>8 h), vuelta 34 h 45 min"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-05", "2027-07-26", 21, 816, "Etihad Airways", 1, "2 h 05 min", "1 h 50 min", "15 h 15 min", null, "Viable", "Viable en vivo. Escala Abu Dabi 2 h 05 min ida / 1 h 50 min vuelta. Búsqueda al 75 %, precios estables en 3 lecturas"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-07-05", "2027-07-26", 21, 850, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "Viable en vivo. Escalas Shanghái 5 h 55 min ida / 1 h 50 min vuelta. Incluye 1 mano + 2 facturadas"], ["2026-12-10 11:07-11:10 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-05", "2027-07-26", 21, 897, "Iberia", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Viable", "Viable en vivo. Escala Doha 3 h 35 min ida / 4 h 00 min vuelta"], ["2026-12-10 13:47 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-29", "2027-07-20", 21, 704, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "Mismo itinerario que el mínimo histórico 693 € (11:00); sube 11 €. PVG 5 h 55 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:47 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-29", "2027-07-20", 21, 691, "China Eastern Airlines", 1, "5 h 55 min", "18 h 05 min", "22 h 05 min", null, "Descartada", "Descartada: vuelta PVG 18 h 05 min (>8 h), ahorro solo 13 € vs 704 €"], ["2026-12-10 13:47 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 812, "Qatar Airways", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Viable", "Viable. DOH 3 h 35 min ida / 4 h 00 min vuelta; en Google Flights 832-838 €"], ["2026-12-10 13:46 CET", "Google Flights", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-06-29", "2027-07-20", 21, 832, "Qatar Airways", 1, null, null, "17 h 00 min", null, "Viable", "Viable en vivo; China Eastern no aparecía en sus 12 resultados"], ["2026-12-10 13:47-13:49 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-30", "2027-07-21", 21, 693, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "IGUALA el mínimo histórico 693 € (ahora en 30 jun-21 jul). PVG 5 h 55 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:47-13:49 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-30", "2027-07-21", 21, 686, "China Eastern Airlines", 1, "5 h 55 min", "18 h 05 min", "22 h 05 min", null, "Descartada", "Descartada: vuelta PVG 18 h 05 min (>8 h), ahorro solo 7 € vs 693 €"], ["2026-12-10 13:47-13:49 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-06-30", "2027-07-21", 21, 747, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Viable", "Viable. AUH 1 h 45 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:49 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-07-02", "2027-07-23", 21, 890, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "Viable. PVG 5 h 55 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:49 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Abu Dabi, Emiratos Árabes Unidos", "Abu Dabi, Emiratos Árabes Unidos", "2027-07-02", "2027-07-23", 21, 897, "Etihad Airways", 1, "1 h 45 min", "1 h 50 min", "14 h 55 min", null, "Viable", "Viable. AUH 1 h 45 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:50 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Shanghái, China", "Shanghái, China", "2027-07-07", "2027-07-28", 21, 841, "China Eastern Airlines", 1, "5 h 55 min", "1 h 50 min", "22 h 05 min", null, "Viable", "Viable. PVG 5 h 55 min ida / 1 h 50 min vuelta"], ["2026-12-10 13:50 CET", "Kayak", "Hanói", "BCN-HAN-BCN", "Doha, Catar", "Doha, Catar", "2027-07-07", "2027-07-28", 21, 856, "Iberia (operado por Qatar Airways)", 1, "3 h 35 min", "4 h 00 min", "17 h 00 min", null, "Viable", "Viable. DOH 3 h 35 min ida / 4 h 00 min vuelta"], ["2026-12-10 13:50-13:51 CET", "Kayak", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-07-03", "2027-07-24", 21, 882, "Cathay Pacific", 1, "1 h 20 min", "2 h 40 min", "16 h 05 min", null, "Viable", "Mejor viable a SGN; baja de 908 € (11:00). HKG 1 h 20 min ida / 2 h 40 min vuelta"], ["2026-12-10 13:52-13:53 CET", "Kayak", "Ho Chi Minh", "BCN-SGN-BCN", "Shanghái, China", "Shanghái, China", "2027-06-27", "2027-07-18", 21, 681, "China Eastern Airlines", 1, "16 h 50 min", "16 h 45 min", "33 h 40 min", null, "Excepción por ahorro", "Excepción por ahorro (>150 €): PVG 16 h 50 min ida / 16 h 45 min vuelta, ahorra 204 € vs Turkish 885 €. Precio más bajo del día, itinerario extremo"], ["2026-12-10 13:52-13:53 CET", "Kayak", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-06-27", "2027-07-18", 21, 885, "Turkish Airlines", 1, "2 h 20 min", "6 h 00 min", "15 h 50 min", null, "Viable", "Viable. IST 2 h 20 min ida / 6 h 00 min vuelta"], ["2026-12-10 13:52-13:53 CET", "Kayak", "Ho Chi Minh", "BCN-SGN-BCN", "Estambul, Turquía", "Estambul, Turquía", "2027-06-27", "2027-07-18", 21, 917, "Turkish Airlines", 1, "2 h 20 min", "3 h 15 min", "15 h 50 min", null, "Viable", "Viable. IST 2 h 20 min ida / 3 h 15 min vuelta"], ["2026-12-10 13:52-13:53 CET", "Kayak", "Ho Chi Minh", "BCN-SGN-BCN", "Hong Kong, China", "Hong Kong, China", "2027-06-27", "2027-07-18", 21, 927, "Cathay Pacific", 1, "1 h 20 min", "2 h 40 min", "16 h 05 min", null, "Viable", "Viable. HKG 1 h 20 min ida / 2 h 40 min vuelta"], ["2026-12-10 13:53-13:54 CET", "Kayak", "Da Nang", "BCN-DAD-BCN", "No especificada en la fuente", "No especificada en la fuente", "2027-07-01", "2027-07-22", 21, 904, "Varias aerolíneas", 2, null, null, "21 h 45 min", "52 h 30 min", "Excepción por ahorro", "Excepción por ahorro; vuelta 52 h 30 min, 3 escalas, transbordo por cuenta propia. No recomendable"], ["2026-12-10 13:53-13:54 CET", "Kayak", "Da Nang", "BCN-DAD-BCN", "París, Francia; Hanói, Vietnam", "No especificada en la fuente", "2027-07-01", "2027-07-22", 21, 1088, "Varias aerolíneas", 2, "2 h 00 min + 3 h 00 min", null, "20 h 00 min", null, "Viable", "Viable con 2 escalas; CDG 2 h 00 min + HAN 3 h 00 min ida; incluye 1 mano + 1 facturada"], ["2026-12-10 13:55 CET", "Kayak", "Open-jaw", "BCN-HAN / SGN-BCN (open-jaw)", "Doha, Catar", "Singapur, Singapur", "2027-06-29", "2027-07-20", 21, 816, "Iberia + Singapore Airlines", 1, "2 h 55 min", "0 h 55 min", "16 h 20 min", null, "Viable", "Open-jaw: ida BCN-HAN (DOH 2 h 55 min), vuelta SGN-BCN (SIN 0 h 55 min)"]];
@@ -222,11 +326,6 @@ function fmtFecha(iso){
   var p=iso.split("-"); return parseInt(p[2],10)+" "+meses[parseInt(p[1],10)-1]+" "+p[0];
 }
 function fmtPrecio(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"; }
-function durMin(s){
-  if(!s) return 1e9;
-  var m=s.match(/(\d+)\s*h(?:\s*(\d+)\s*min)?/); if(!m) return 1e9;
-  return parseInt(m[1],10)*60+(m[2]?parseInt(m[2],10):0);
-}
 function badgeClass(e){
   if(e==="Viable") return "b-viable";
   if(e==="Descartada") return "b-descartada";
@@ -235,59 +334,115 @@ function badgeClass(e){
   if(e==="Caso límite") return "b-limite";
   return "b-revisar";
 }
-function cell(label,val){
-  if(val===null||val===undefined||val==="") return "";
-  return '<div><div class="k">'+label+'</div><div class="v">'+val+'</div></div>';
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function rowHtml(r){
+  var rutaTxt = r[2]==="Open-jaw" ? "BCN → HAN · SGN → BCN" : r[3].split("-").join(" → ");
+  var minCls = r[9]===693 ? " min" : "";
+  var h='<article class="opt'+(r[9]<750?" cheap":"")+'">'
+    +'<div class="opt-top"><div class="price'+minCls+'">'+fmtPrecio(r[9])+' <small>'+esc(r[10])+'</small></div>'
+    +'<span class="badge '+badgeClass(r[16])+'">'+esc(r[16])+'</span></div>'
+    +'<div class="opt-route">'+esc(rutaTxt)+'</div>'
+    +'<div class="opt-dates">'+fmtFecha(r[6])+' → '+fmtFecha(r[7])+' · '+r[8]+' noches · '+r[11]+(r[11]===1?" escala":" escalas")+' a la ida</div>'
+    +'<div class="opt-grid">'
+    +(r[4]?'<div><span class="k">Escala ida</span><br>'+esc(r[4])+'</div>':"")
+    +(r[5]?'<div><span class="k">Escala vuelta</span><br>'+esc(r[5])+'</div>':"")
+    +(r[12]?'<div><span class="k">Duración escala ida</span><br>'+esc(r[12])+'</div>':"")
+    +(r[13]?'<div><span class="k">Duración escala vuelta</span><br>'+esc(r[13])+'</div>':"")
+    +(r[14]?'<div><span class="k">Duración total ida</span><br>'+esc(r[14])+'</div>':"")
+    +(r[15]?'<div><span class="k">Duración total vuelta</span><br>'+esc(r[15])+'</div>':"")
+    +'</div>'
+    +(r[17]?'<div class="opt-notes">'+esc(r[17])+'</div>':"")
+    +'<div class="opt-src">Visto en <b>'+esc(r[1])+'</b> · consulta del '+esc(r[0])+'</div>'
+    +'</article>';
+  return h;
 }
-function render(){
-  var dest=document.getElementById("f-dest").value;
-  var est=document.getElementById("f-estado").value;
-  var orden=document.getElementById("f-orden").value;
-  var baratos=document.getElementById("f-baratos").checked;
-  var q=document.getElementById("f-q").value.trim().toLowerCase();
+var fDest="", fEstado="", shown=5;
+function filtered(){
   var rows=DATA.filter(function(r){
-    if(dest && r[2]!==dest) return false;
-    if(est && r[16]!==est) return false;
-    if(baratos && !(r[9]<750)) return false;
-    if(q){
-      var hay=(r[1]+" "+r[2]+" "+r[3]+" "+r[4]+" "+r[5]+" "+r[10]+" "+r[16]).toLowerCase();
-      if(hay.indexOf(q)===-1) return false;
-    }
+    if(fDest && r[2]!==fDest) return false;
+    if(fEstado==="cheap" && !(r[9]<750)) return false;
+    if(fEstado && fEstado!=="cheap" && r[16]!==fEstado) return false;
     return true;
   });
-  rows.sort(function(a,b){
-    if(orden==="precio") return a[9]-b[9];
-    if(orden==="precio-desc") return b[9]-a[9];
-    if(orden==="duracion") return durMin(a[14])-durMin(b[14]);
-    return b[0].localeCompare(a[0]) || a[9]-b[9];
-  });
+  rows.sort(function(a,b){ return a[9]-b[9]; });
+  return rows;
+}
+function render(){
+  var rows=filtered();
   var html="";
-  rows.forEach(function(r){
-    var ruta=r[3].split("-");
-    var rutaTxt = r[2]==="Open-jaw" ? "BCN → HAN · SGN → BCN" : ruta[0]+" → "+ruta[1]+" → "+ruta[2];
-    html+='<article class="card'+(r[9]<750?" cheap":"")+'">'
-      +'<div class="card-top"><div class="price">'+fmtPrecio(r[9])+' <small>'+r[10]+'</small></div>'
-      +'<span class="badge '+badgeClass(r[16])+'">'+r[16]+'</span></div>'
-      +'<div class="route-line"><span>'+rutaTxt+'</span><span class="arr">✈</span><span>'+DESTINO_NOMBRE[r[2]]+'</span></div>'
-      +'<div class="dates">'+fmtFecha(r[6])+' → '+fmtFecha(r[7])+' · '+r[8]+' noches · '+r[11]+(r[11]===1?" escala":" escalas")+' a la ida</div>'
-      +'<div class="grid2">'
-      + cell("Escala ida", r[4]) + cell("Escala vuelta", r[5])
-      + cell("Duración escala ida", r[12]) + cell("Duración escala vuelta", r[13])
-      + cell("Duración total ida", r[14]) + cell("Duración total vuelta", r[15])
-      +'</div>'
-      +(r[17]?'<div class="notes">'+r[17]+'</div>':"")
-      +'<div class="src">Visto en <b>'+r[1]+'</b> · consulta del '+r[0]+'</div>'
-      +'</article>';
-  });
+  rows.slice(0,shown).forEach(function(r){ html+=rowHtml(r); });
   document.getElementById("cards").innerHTML=html;
   document.getElementById("empty").hidden = rows.length>0;
   document.getElementById("count").textContent = rows.length+" de "+DATA.length+" opciones";
+  var more=document.getElementById("more");
+  var rest=rows.length-shown;
+  if(rest>0){ more.hidden=false; more.textContent="Ver más ("+Math.min(5,rest)+")"; }
+  else { more.hidden=true; }
 }
-["f-dest","f-estado","f-orden","f-baratos","f-q"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",render);
-  document.getElementById(id).addEventListener("change",render);
+document.getElementById("pills-dest").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-dest]"); if(!b) return;
+  fDest=b.getAttribute("data-dest"); shown=5;
+  document.querySelectorAll("#pills-dest .pill").forEach(function(p){ p.setAttribute("aria-pressed", p===b?"true":"false"); });
+  render();
 });
+document.getElementById("pills-estado").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-estado]"); if(!b) return;
+  fEstado=b.getAttribute("data-estado"); shown=5;
+  document.querySelectorAll("#pills-estado .pill").forEach(function(p){ p.setAttribute("aria-pressed", p===b?"true":"false"); });
+  render();
+});
+document.getElementById("more").addEventListener("click",function(){ shown+=5; render(); });
 render();
+
+/* Confirm a leg: print animation, then stamp; persisted locally */
+var LS_KEY="vuelos-vietnam-legs";
+function loadConfirmed(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)||"[]"); }catch(e){ return []; }
+}
+function saveConfirmed(list){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
+}
+function applyConfirmed(id, on){
+  var t=document.querySelector('.ticket[data-leg="'+id+'"]');
+  if(!t) return;
+  var btn=t.querySelector('[data-confirm]');
+  if(on){ t.classList.add("confirmed"); if(btn) btn.textContent="Quitar marca"; }
+  else { t.classList.remove("confirmed"); t.classList.remove("printing"); if(btn) btn.textContent="Confirmar plan"; }
+}
+loadConfirmed().forEach(function(id){ applyConfirmed(id, true); });
+document.querySelectorAll("[data-confirm]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var id=btn.getAttribute("data-confirm");
+    var list=loadConfirmed();
+    var t=document.querySelector('.ticket[data-leg="'+id+'"]');
+    if(list.indexOf(id)===-1){
+      list.push(id); saveConfirmed(list);
+      t.classList.add("printing");
+      setTimeout(function(){ t.classList.remove("printing"); applyConfirmed(id, true); }, 1150);
+    } else {
+      saveConfirmed(list.filter(function(x){ return x!==id; }));
+      applyConfirmed(id, false);
+    }
+  });
+});
+
+/* Bottom bar */
+document.getElementById("go-flights").addEventListener("click",function(){
+  document.getElementById("vuelos").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("share").addEventListener("click",function(){
+  var btn=document.getElementById("share");
+  function done(){ btn.textContent="Enlace copiado"; setTimeout(function(){ btn.textContent="Compartir"; }, 2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=location.href; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+});
 
 /* Chart: lowest viable price per check */
 (function(){
@@ -311,9 +466,9 @@ render();
       +'<text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+Math.round(v)+' €</text>';
   }
   var pts=keys.map(function(k,i){return X(i)+","+Y(groups[k]);}).join(" ");
-  s+='<polyline points="'+pts+'" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>';
   keys.forEach(function(k,i){
-    s+='<circle cx="'+X(i)+'" cy="'+Y(groups[k])+'" r="4.5" fill="var(--teal)"/>'
+    s+='<circle cx="'+X(i)+'" cy="'+Y(groups[k])+'" r="4.5" fill="var(--green)"/>'
       +'<text x="'+X(i)+'" y="'+(Y(groups[k])-10)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">'+groups[k]+' €</text>'
       +'<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+k.replace("2026-","").replace(" CET","")+'</text>';
   });
