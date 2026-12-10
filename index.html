@@ -13,6 +13,7 @@
   :root{
     --paper:#F4EFE6; --ticket:#FCF9F1; --ink:#1B2A3A; --pencil:#8A8D91;
     --stamp:#B3402E; --green:#1E5C46; --line:#C9C2B2;
+    --c-dad:#2F6B7A; --c-sgn:#A67C2E;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -71,6 +72,13 @@
     border-radius:50%;background:var(--green);border:3px solid var(--paper);
     outline:2px solid var(--green)}
   .stop .city{font-weight:800;font-size:1.15rem}
+  .stop.c-bcn::before{background:var(--ink);outline-color:var(--ink)}
+  .stop.c-han::before{background:var(--green);outline-color:var(--green)}
+  .stop.c-han .city{color:var(--green)}
+  .stop.c-dad::before{background:var(--c-dad);outline-color:var(--c-dad)}
+  .stop.c-dad .city{color:var(--c-dad)}
+  .stop.c-sgn::before{background:var(--c-sgn);outline-color:var(--c-sgn)}
+  .stop.c-sgn .city{color:var(--c-sgn)}
   .stop .sub{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
   .journey .ticket{margin-left:0}
   .local-note{font-family:Caveat,cursive;font-size:1.2rem;color:var(--pencil);margin:6px 0 0;line-height:1.3}
@@ -86,6 +94,20 @@
     border-radius:999px;padding:3px 9px}
   .best .tag.warn{border-color:var(--stamp);color:var(--stamp)}
   .map-card{border:2px solid var(--ink);background:var(--ticket);padding:16px 14px 6px}
+  .plan .p-city{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .plan .p-city.c-han{color:var(--green)}
+  .plan .p-city.c-dad{color:var(--c-dad)}
+  .plan .p-city.c-sgn{color:var(--c-sgn)}
+  .plan h3{margin:6px 0 4px;font-size:1.05rem}
+  .plan .p-desc{font-size:.9rem;line-height:1.5;margin:0 0 8px}
+  .plan .p-price{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
+  .votes{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .votes button{width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);
+    font-size:1.25rem;font-weight:700;cursor:pointer;border-radius:8px;color:var(--ink)}
+  .votes .num{font-family:"IBM Plex Mono",monospace;font-size:1.4rem;font-weight:700;min-width:2ch;text-align:center;display:inline-block}
+  .votes .num.slide{animation:voteslide .35s ease}
+  @keyframes voteslide{0%{transform:translateY(8px);filter:blur(2px);opacity:.4}100%{transform:translateY(0);filter:blur(0);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.votes .num.slide{animation:none}}
   .map-card svg{width:100%;height:auto;display:block}
   .top3{display:grid;gap:12px}
   .top3 .rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
@@ -198,7 +220,7 @@
 
   <h2>Itinerario</h2>
   <div class="journey" id="itinerario">
-    <div class="stop"><div class="city">Barcelona</div><div class="sub">SALIDA &middot; 28 JUN 2027</div></div>
+    <div class="stop c-bcn"><div class="city">Barcelona</div><div class="sub">SALIDA &middot; 28 JUN 2027</div></div>
 
     <article class="ticket" data-leg="bcn-han">
       <div class="t-inner">
@@ -218,7 +240,7 @@
       </div>
     </article>
 
-    <div class="stop"><div class="city">Han&oacute;i</div><div class="sub">NORTE &middot; LLEGADA 28 JUN 2027</div></div>
+    <div class="stop c-han"><div class="city">Han&oacute;i</div><div class="sub">NORTE &middot; LLEGADA 28 JUN 2027</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
@@ -234,7 +256,7 @@
       </div>
     </article>
 
-    <div class="stop"><div class="city">Da Nang</div><div class="sub">CENTRO &middot; FECHAS SIN DECIDIR</div></div>
+    <div class="stop c-dad"><div class="city">Da Nang</div><div class="sub">CENTRO &middot; FECHAS SIN DECIDIR</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
@@ -250,7 +272,7 @@
       </div>
     </article>
 
-    <div class="stop"><div class="city">Ho Chi Minh</div><div class="sub">SUR &middot; FECHAS SIN DECIDIR</div></div>
+    <div class="stop c-sgn"><div class="city">Ho Chi Minh</div><div class="sub">SUR &middot; FECHAS SIN DECIDIR</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
@@ -276,29 +298,32 @@
       </div>
     </article>
 
-    <div class="stop"><div class="city">Barcelona</div><div class="sub">VUELTA &middot; 20 JUL 2027</div></div>
+    <div class="stop c-bcn"><div class="city">Barcelona</div><div class="sub">VUELTA &middot; 20 JUL 2027</div></div>
   </div>
   <p class="local-note">La marca de confirmado es solo local, para organizaros: no es una reserva real.</p>
 
   <h2 id="mapa">Mapa de la ruta</h2>
   <section class="map-card" aria-label="Mapa esquem&aacute;tico de la ruta">
     <svg viewBox="0 0 360 560" role="img" aria-label="Ruta esquem&aacute;tica: Barcelona, Han&oacute;i, Da Nang, Ho Chi Minh y vuelta a Barcelona">
-      <line x1="40" y1="30" x2="40" y2="530" stroke="#1E5C46" stroke-width="3"/>
+      <line x1="40" y1="30" x2="40" y2="140" stroke="#1E5C46" stroke-width="3"/>
+      <line x1="40" y1="140" x2="40" y2="250" stroke="#2F6B7A" stroke-width="3"/>
+      <line x1="40" y1="250" x2="40" y2="360" stroke="#A67C2E" stroke-width="3"/>
+      <line x1="40" y1="360" x2="40" y2="470" stroke="#1B2A3A" stroke-width="3"/>
       <g font-family="Archivo,system-ui,sans-serif">
         <circle cx="40" cy="30" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
         <text x="62" y="26" font-size="17" font-weight="800" fill="#1B2A3A">Barcelona</text>
         <text x="62" y="46" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">SALIDA &middot; 28 JUN 2027</text>
         <text x="62" y="86" font-size="12" font-family="IBM Plex Mono,monospace" fill="#1B2A3A">BCN &rarr; HAN &middot; 689 &euro; Etihad</text>
-        <circle cx="40" cy="140" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
-        <text x="62" y="136" font-size="17" font-weight="800" fill="#1B2A3A">Han&oacute;i</text>
+        <circle cx="40" cy="140" r="8" fill="#F4EFE6" stroke="#1E5C46" stroke-width="2.5"/>
+        <text x="62" y="136" font-size="17" font-weight="800" fill="#1E5C46">Han&oacute;i</text>
         <text x="62" y="156" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 7 NOCHES</text>
         <text x="62" y="196" font-size="12" font-family="IBM Plex Mono,monospace" fill="#8A8D91">vuelo interno &mdash; sin datos a&uacute;n</text>
-        <circle cx="40" cy="250" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
-        <text x="62" y="246" font-size="17" font-weight="800" fill="#1B2A3A">Da Nang</text>
+        <circle cx="40" cy="250" r="8" fill="#F4EFE6" stroke="#2F6B7A" stroke-width="2.5"/>
+        <text x="62" y="246" font-size="17" font-weight="800" fill="#2F6B7A">Da Nang</text>
         <text x="62" y="266" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 6 NOCHES</text>
         <text x="62" y="306" font-size="12" font-family="IBM Plex Mono,monospace" fill="#8A8D91">vuelo interno &mdash; sin datos a&uacute;n</text>
-        <circle cx="40" cy="360" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
-        <text x="62" y="356" font-size="17" font-weight="800" fill="#1B2A3A">Ho Chi Minh</text>
+        <circle cx="40" cy="360" r="8" fill="#F4EFE6" stroke="#A67C2E" stroke-width="2.5"/>
+        <text x="62" y="356" font-size="17" font-weight="800" fill="#A67C2E">Ho Chi Minh</text>
         <text x="62" y="376" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 8 NOCHES</text>
         <text x="62" y="416" font-size="12" font-family="IBM Plex Mono,monospace" fill="#1B2A3A">SGN &rarr; BCN &middot; open-jaw 816 &euro;</text>
         <circle cx="40" cy="470" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
@@ -308,6 +333,57 @@
     </svg>
     <p class="note">Mapa esquem&aacute;tico, no a escala. Los d&iacute;as por parada son una primera propuesta (7 + 6 + 8 = 21 noches, el viaje del 28 jun al 19 jul): no est&aacute;n decididos, se pueden cambiar y votar. Los vuelos internos a&uacute;n no se han buscado.</p>
   </section>
+
+  <h2 id="planes">Planes y votos</h2>
+  <p class="note">Propuestas para votar entre todos. Los planes m&aacute;s votados pasar&aacute;n al itinerario como billetes.</p>
+  <section class="plans">
+    <article class="ticket plan" data-plan="halong">
+      <div class="t-inner">
+        <div class="p-city c-han">Han&oacute;i</div>
+        <h3>Bah&iacute;a de Ha Long</h3>
+        <p class="p-desc">Crucero entre islotes de piedra caliza. La excursi&oacute;n cl&aacute;sica desde Han&oacute;i.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+    <article class="ticket plan" data-plan="sapa">
+      <div class="t-inner">
+        <div class="p-city c-han">Han&oacute;i</div>
+        <h3>Sapa y sus terrazas</h3>
+        <p class="p-desc">Monta&ntilde;as y arrozales del norte, con noche en tren o en el pueblo.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+    <article class="ticket plan" data-plan="hoian">
+      <div class="t-inner">
+        <div class="p-city c-dad">Da Nang</div>
+        <h3>Hoi An</h3>
+        <p class="p-desc">Casco antiguo de farolillos, a un paso de Da Nang. Para una tarde y una noche.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+    <article class="ticket plan" data-plan="hue">
+      <div class="t-inner">
+        <div class="p-city c-dad">Da Nang</div>
+        <h3>Hu&eacute;, la ciudad imperial</h3>
+        <p class="p-desc">Ciudadela y tumbas de los emperadores, excursi&oacute;n desde Da Nang o Hoi An.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+    <article class="ticket plan" data-plan="mekong">
+      <div class="t-inner">
+        <div class="p-city c-sgn">Ho Chi Minh</div>
+        <h3>Delta del Mekong</h3>
+        <p class="p-desc">Mercados flotantes y canales, excursi&oacute;n de un d&iacute;a desde Ho Chi Minh.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+  </section>
+  <p class="note">Los votos se guardan solo en este dispositivo por ahora; la suma entre todos a&uacute;n no se comparte. Los precios se a&ntilde;adir&aacute;n cuando se confirmen: nada de cifras inventadas.</p>
 
   <h2>Lo mejor de cada destino</h2>
   <section class="bests">
@@ -400,10 +476,10 @@
 
 <div class="sheet" id="more-sheet" hidden>
   <h3>M&aacute;s pantallas</h3>
-  <p>El mapa ya est&aacute; construido; el resto de pantallas a&uacute;n no. Cuando se decida cu&aacute;l sigue, aparecer&aacute; aqu&iacute;.</p>
+  <p>El mapa y los planes ya est&aacute;n construidos; el resto de pantallas a&uacute;n no.</p>
   <ul>
     <li type="button" data-sheet-item data-target="mapa">Mapa con ruta y tiempos <span class="tag">Nuevo</span></li>
-    <li type="button" data-sheet-item>Planes y votos <span class="tag">Pr&oacute;ximamente</span></li>
+    <li type="button" data-sheet-item data-target="planes">Planes y votos <span class="tag">Nuevo</span></li>
     <li type="button" data-sheet-item>Pa&iacute;ses vecinos <span class="tag">Pr&oacute;ximamente</span></li>
     <li type="button" data-sheet-item>Gastos compartidos <span class="tag">Pr&oacute;ximamente</span></li>
   </ul>
@@ -620,6 +696,27 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
       closeSheet();
       var target=item.getAttribute("data-target");
       if(target){ document.getElementById(target).scrollIntoView({behavior:behavior}); }
+    });
+  });
+})();
+
+/* Plans & votes (local only for now) */
+(function(){
+  var KEY="vuelos-vietnam-votos";
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } }
+  function save(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  var votes=load();
+  document.querySelectorAll(".plan").forEach(function(card){
+    var id=card.getAttribute("data-plan");
+    var num=card.querySelector("[data-count]");
+    num.textContent=votes[id]||0;
+    card.querySelectorAll("[data-vote]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var v=Math.max(0,(votes[id]||0)+parseInt(btn.getAttribute("data-vote"),10));
+        votes[id]=v; save(votes);
+        num.textContent=v;
+        num.classList.remove("slide"); void num.offsetWidth; num.classList.add("slide");
+      });
     });
   });
 })();
