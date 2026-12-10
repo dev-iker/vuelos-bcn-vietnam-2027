@@ -8,7 +8,7 @@
 <title>Vuelos BCN–Vietnam junio-julio 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --paper:#F4EFE6; --ticket:#FCF9F1; --ink:#1B2A3A; --pencil:#8A8D91;
@@ -25,10 +25,10 @@
   /* Masthead */
   header{padding:22px 16px 6px;max-width:640px;margin:0 auto}
   .route{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;letter-spacing:.02em}
-  h1{font-size:1.3rem;font-weight:800;margin:10px 0 6px;line-height:1.2}
+  h1{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:2.4rem;line-height:1.02;letter-spacing:.01em;margin:10px 0 6px}
   header p{margin:0 0 6px;font-size:.92rem;line-height:1.5;color:var(--ink)}
   .updated{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
-  h2{font-size:1.15rem;font-weight:800;margin:30px 0 12px}
+  h2{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;line-height:1.05;margin:30px 0 12px}
   .note{font-size:.9rem;line-height:1.5;color:var(--ink);margin:2px 0 14px}
   /* Tickets */
   .ticket{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;
@@ -71,7 +71,7 @@
   .stop::before{content:"";position:absolute;left:-34px;top:18px;width:16px;height:16px;
     border-radius:50%;background:var(--green);border:3px solid var(--paper);
     outline:2px solid var(--green)}
-  .stop .city{font-weight:800;font-size:1.15rem}
+  .stop .city{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em}
   .stop.c-bcn::before{background:var(--ink);outline-color:var(--ink)}
   .stop.c-han::before{background:var(--green);outline-color:var(--green)}
   .stop.c-han .city{color:var(--green)}
@@ -115,12 +115,18 @@
     font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem}
   .top3 .pts{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--pencil);margin-top:6px}
   /* Chart */
-  .chart-card{background:var(--ticket);border:1.5px solid var(--ink);border-radius:10px;padding:14px}
-  .chart-card p{margin:8px 0 0;font-size:.85rem;line-height:1.5;color:var(--ink)}
+  .chart-card{background:var(--ink);border:1.5px solid var(--ink);border-right:5px solid var(--stamp);border-radius:12px;padding:14px;--ink:#F4EFE6;--muted:#A8A294;--line:#3A4A5A;--green:#5CBF8A}
+  .chart-card p{margin:8px 0 0;font-size:.85rem;line-height:1.5;color:var(--paper)}
+  .term-head{display:flex;align-items:center;gap:8px;padding:2px 2px 12px;border-bottom:1px solid #3A4A5A;margin-bottom:10px}
+  .term-head .dot{width:12px;height:12px;border-radius:50%}
+  .term-head .dot.r{background:#E5484D}
+  .term-head .dot.y{background:#F5B83D}
+  .term-head .dot.g{background:#46A758}
+  .term-head .term-title{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#C9C2B2;margin-left:4px}
   svg text{font-family:"IBM Plex Mono",monospace}
   /* Pills */
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-  .pill{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);
+  .pill{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--ticket);
     background:transparent;color:var(--ink);font-family:Archivo,sans-serif;font-weight:700;
     font-size:.88rem;cursor:pointer}
   .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -171,7 +177,8 @@
   footer{margin-top:34px;font-size:.82rem;line-height:1.55;color:var(--ink)}
   footer b{font-weight:700}
   @media (max-width:420px){.bests{grid-template-columns:1fr 1fr}}
-  .epic{font-size:1.4rem;font-weight:800;line-height:1.2;margin:8px 0 10px}
+  .epic .red{color:var(--stamp)}
+  .hand{font-family:Caveat,cursive;color:var(--stamp);font-size:1.45rem;line-height:1.1;margin:2px 0 10px;transform:rotate(-1deg)}
   /* Hero photo */
   .hero{position:relative;width:100vw;max-width:1000px;margin-left:50%;transform:translateX(-50%);
     margin-bottom:22px;border:0;padding:0;background:none;box-shadow:none}
@@ -188,9 +195,9 @@
 <body>
 <header>
   <div class="route">BCN &rarr; HAN &middot; SGN &middot; DAD</div>
-  <h1>Vuelos Barcelona &rarr; Vietnam &middot; junio-julio 2027</h1>
-  <p class="epic">Las leyendas se van a Vietnam.</p>
-  <p>El viaje, de norte a sur: ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de 19 a 23 noches, 1 adulto en turista. Precios comprobados seis veces al d&iacute;a en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
+  <h1 class="epic">Las leyendas se van a <span class="red">Vietnam.</span></h1>
+  <p class="hand">&darr; de norte a sur, tres ciudades</p>
+  <p>Ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de <strong>19 a 23 noches</strong>, 1 adulto en turista. Precios comprobados <strong>seis veces al d&iacute;a</strong> en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
   <p class="updated">Actualizado: 10 dic 2026, 16:27</p>
 </header>
 
@@ -415,6 +422,7 @@
 
   <h2>C&oacute;mo va el m&iacute;nimo viable</h2>
   <div class="chart-card">
+    <div class="term-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">m&iacute;nimo viable &middot; euros</span></div>
     <div id="chart"></div>
     <p>Precio viable m&aacute;s bajo encontrado en cada comprobaci&oacute;n. Las descartadas (escalas de m&aacute;s de 8 h) no cuentan; los leads de Agoda sin confirmar tampoco.</p>
   </div>
