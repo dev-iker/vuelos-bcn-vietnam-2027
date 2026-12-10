@@ -85,6 +85,8 @@
     font-size:.7rem;font-weight:700;border:1.5px solid var(--green);color:var(--green);
     border-radius:999px;padding:3px 9px}
   .best .tag.warn{border-color:var(--stamp);color:var(--stamp)}
+  .map-card{border:2px solid var(--ink);background:var(--ticket);padding:16px 14px 6px}
+  .map-card svg{width:100%;height:auto;display:block}
   .top3{display:grid;gap:12px}
   .top3 .rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
     border:2.5px solid var(--stamp);color:var(--stamp);border-radius:50%;
@@ -147,6 +149,7 @@
   footer{margin-top:34px;font-size:.82rem;line-height:1.55;color:var(--ink)}
   footer b{font-weight:700}
   @media (max-width:420px){.bests{grid-template-columns:1fr 1fr}}
+  .epic{font-size:1.4rem;font-weight:800;line-height:1.2;margin:8px 0 10px}
   /* Hero photo */
   .hero{position:relative;width:100vw;max-width:1000px;margin-left:50%;transform:translateX(-50%);
     margin-bottom:22px;border:0;padding:0;background:none;box-shadow:none}
@@ -164,7 +167,8 @@
 <header>
   <div class="route">BCN &rarr; HAN &middot; SGN &middot; DAD</div>
   <h1>Vuelos Barcelona &rarr; Vietnam &middot; junio-julio 2027</h1>
-  <p>El viaje, de norte a sur: ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de 19 a 23 noches, 1 adulto en turista. Precios comprobados seis veces al d&iacute;a en Skyscanner, Google Flights, Kayak y Agoda.</p>
+  <p class="epic">Las leyendas se van a Vietnam.</p>
+  <p>El viaje, de norte a sur: ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de 19 a 23 noches, 1 adulto en turista. Precios comprobados seis veces al d&iacute;a en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
   <p class="updated">Actualizado: 10 dic 2026, 16:27</p>
 </header>
 
@@ -276,6 +280,35 @@
   </div>
   <p class="local-note">La marca de confirmado es solo local, para organizaros: no es una reserva real.</p>
 
+  <h2 id="mapa">Mapa de la ruta</h2>
+  <section class="map-card" aria-label="Mapa esquem&aacute;tico de la ruta">
+    <svg viewBox="0 0 360 560" role="img" aria-label="Ruta esquem&aacute;tica: Barcelona, Han&oacute;i, Da Nang, Ho Chi Minh y vuelta a Barcelona">
+      <line x1="40" y1="30" x2="40" y2="530" stroke="#1E5C46" stroke-width="3"/>
+      <g font-family="Archivo,system-ui,sans-serif">
+        <circle cx="40" cy="30" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
+        <text x="62" y="26" font-size="17" font-weight="800" fill="#1B2A3A">Barcelona</text>
+        <text x="62" y="46" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">SALIDA &middot; 28 JUN 2027</text>
+        <text x="62" y="86" font-size="12" font-family="IBM Plex Mono,monospace" fill="#1B2A3A">BCN &rarr; HAN &middot; 689 &euro; Etihad</text>
+        <circle cx="40" cy="140" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
+        <text x="62" y="136" font-size="17" font-weight="800" fill="#1B2A3A">Han&oacute;i</text>
+        <text x="62" y="156" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 7 NOCHES</text>
+        <text x="62" y="196" font-size="12" font-family="IBM Plex Mono,monospace" fill="#8A8D91">vuelo interno &mdash; sin datos a&uacute;n</text>
+        <circle cx="40" cy="250" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
+        <text x="62" y="246" font-size="17" font-weight="800" fill="#1B2A3A">Da Nang</text>
+        <text x="62" y="266" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 6 NOCHES</text>
+        <text x="62" y="306" font-size="12" font-family="IBM Plex Mono,monospace" fill="#8A8D91">vuelo interno &mdash; sin datos a&uacute;n</text>
+        <circle cx="40" cy="360" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
+        <text x="62" y="356" font-size="17" font-weight="800" fill="#1B2A3A">Ho Chi Minh</text>
+        <text x="62" y="376" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">PROPUESTA &middot; 8 NOCHES</text>
+        <text x="62" y="416" font-size="12" font-family="IBM Plex Mono,monospace" fill="#1B2A3A">SGN &rarr; BCN &middot; open-jaw 816 &euro;</text>
+        <circle cx="40" cy="470" r="8" fill="#F4EFE6" stroke="#1B2A3A" stroke-width="2.5"/>
+        <text x="62" y="466" font-size="17" font-weight="800" fill="#1B2A3A">Barcelona</text>
+        <text x="62" y="486" font-size="11" font-family="IBM Plex Mono,monospace" fill="#8A8D91">VUELTA &middot; 20 JUL 2027</text>
+      </g>
+    </svg>
+    <p class="note">Mapa esquem&aacute;tico, no a escala. Los d&iacute;as por parada son una primera propuesta (7 + 6 + 8 = 21 noches, el viaje del 28 jun al 19 jul): no est&aacute;n decididos, se pueden cambiar y votar. Los vuelos internos a&uacute;n no se han buscado.</p>
+  </section>
+
   <h2>Lo mejor de cada destino</h2>
   <section class="bests">
     <article class="best">
@@ -367,9 +400,9 @@
 
 <div class="sheet" id="more-sheet" hidden>
   <h3>M&aacute;s pantallas</h3>
-  <p>Estas pantallas a&uacute;n no est&aacute;n construidas. Cuando se decida cu&aacute;l sigue, aparecer&aacute; aqu&iacute;.</p>
+  <p>El mapa ya est&aacute; construido; el resto de pantallas a&uacute;n no. Cuando se decida cu&aacute;l sigue, aparecer&aacute; aqu&iacute;.</p>
   <ul>
-    <li type="button" data-sheet-item>Mapa con ruta y tiempos <span class="tag">Pr&oacute;ximamente</span></li>
+    <li type="button" data-sheet-item data-target="mapa">Mapa con ruta y tiempos <span class="tag">Nuevo</span></li>
     <li type="button" data-sheet-item>Planes y votos <span class="tag">Pr&oacute;ximamente</span></li>
     <li type="button" data-sheet-item>Pa&iacute;ses vecinos <span class="tag">Pr&oacute;ximamente</span></li>
     <li type="button" data-sheet-item>Gastos compartidos <span class="tag">Pr&oacute;ximamente</span></li>
@@ -560,7 +593,7 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
   });
   document.getElementById("nav-route").addEventListener("click",function(){
     closeSheet(); setActive(this);
-    document.getElementById("itinerario").scrollIntoView({behavior:behavior});
+    document.getElementById("mapa").scrollIntoView({behavior:behavior});
   });
   document.getElementById("nav-share").addEventListener("click",function(){
     var label=document.getElementById("share-label");
@@ -583,7 +616,11 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     if(open) setActive(this);
   });
   document.querySelectorAll("[data-sheet-item]").forEach(function(item){
-    item.addEventListener("click",function(){ closeSheet(); });
+    item.addEventListener("click",function(){
+      closeSheet();
+      var target=item.getAttribute("data-target");
+      if(target){ document.getElementById(target).scrollIntoView({behavior:behavior}); }
+    });
   });
 })();
 
