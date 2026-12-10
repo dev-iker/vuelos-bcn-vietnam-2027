@@ -130,6 +130,7 @@
   body[data-screen="inicio"] header{display:block}
   .tab[aria-current="true"]{color:var(--stamp);font-weight:700}
   /* Pills */
+  .pills-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--pencil);margin:14px 0 6px}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
   .pill{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--ticket);
     background:transparent;color:var(--ink);font-family:Archivo,sans-serif;font-weight:700;
@@ -470,6 +471,7 @@
   <p class="note" id="oneway-sum">Mejor suma ida + vuelta: 807 &euro; &mdash; ida BCN&rarr;HAN 455 &euro; (28 jun) + vuelta HAN&rarr;BCN 352 &euro; (19 jul), 21 noches, leads de Agoda por confirmar (en Google Flights esos mismos vuelos cuestan 916 &euro;). No bate el mejor ida y vuelta (689 &euro;).</p>
 
   <h2 id="vuelos">Todas las opciones</h2>
+  <div class="pills-label">Destino</div>
   <div class="pills" id="pills-dest" role="group" aria-label="Filtrar por destino">
     <button type="button" class="pill" data-dest="" aria-pressed="true">Todos</button>
     <button type="button" class="pill" data-dest="Hanói" aria-pressed="false">Han&oacute;i</button>
@@ -477,6 +479,7 @@
     <button type="button" class="pill" data-dest="Da Nang" aria-pressed="false">Da Nang</button>
     <button type="button" class="pill" data-dest="Open-jaw" aria-pressed="false">Open-jaw</button>
   </div>
+  <div class="pills-label">Estado</div>
   <div class="pills" id="pills-estado" role="group" aria-label="Filtrar por estado">
     <button type="button" class="pill" data-estado="" aria-pressed="true">Todos</button>
     <button type="button" class="pill" data-estado="Viable" aria-pressed="false">Viable</button>
