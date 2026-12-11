@@ -73,9 +73,13 @@
   .btn.ghost{background:transparent;color:var(--ink)}
   /* Journey line */
   .journey{position:relative;margin-top:8px;padding-left:34px}
-  .journey::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--green)}
-  .route-plane{position:absolute;left:1px;top:8px;width:23px;height:23px;color:var(--ink);z-index:2;pointer-events:none}
-  .route-plane svg{width:100%;height:100%;display:block;transform:rotate(180deg)}
+  .journey::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--green);-webkit-mask-image:radial-gradient(circle 62px at 1.5px var(--plane-y,-999px),transparent 0,transparent 30px,#000 62px);mask-image:radial-gradient(circle 62px at 1.5px var(--plane-y,-999px),transparent 0,transparent 30px,#000 62px)}
+  .route-plane{position:absolute;left:-3px;top:8px;width:30px;height:30px;color:var(--ink);z-index:2;pointer-events:none}
+  .route-plane svg{width:100%;height:100%;display:block;transform:rotate(180deg);filter:drop-shadow(0 1px 2px rgba(27,42,58,.45))}
+  .stop.flyover::before{animation:dotPop .55s ease}
+  .stop.flyover::after{content:"";position:absolute;left:-34px;top:18px;width:16px;height:16px;border-radius:50%;border:2px solid var(--stamp);animation:ringOut .8s ease-out both;pointer-events:none}
+  @keyframes dotPop{50%{transform:scale(1.4)}}
+  @keyframes ringOut{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
   .stop{position:relative;padding:14px 0 2px}
   .stop::before{content:"";position:absolute;left:-34px;top:18px;width:16px;height:16px;
     border-radius:50%;background:var(--green);border:3px solid var(--paper);
@@ -122,7 +126,7 @@
   .votes .num{font-family:"IBM Plex Mono",monospace;font-size:1.4rem;font-weight:700;min-width:2ch;text-align:center;display:inline-block}
   .votes .num.slide{animation:voteslide .35s ease}
   @keyframes voteslide{0%{transform:translateY(8px);filter:blur(2px);opacity:.4}100%{transform:translateY(0);filter:blur(0);opacity:1}}
-  @media (prefers-reduced-motion: reduce){.votes .num.slide{animation:none}}
+  @media (prefers-reduced-motion: reduce){.votes .num.slide{animation:none.route-plane{display:none}.stop.flyover::before,.stop.flyover::after{animation:none}}}
   .top3{display:grid;gap:12px}
   .top3 .rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
     border:2.5px solid var(--stamp);color:var(--stamp);border-radius:50%;
@@ -716,8 +720,30 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     var vh=window.innerHeight||document.documentElement.clientHeight;
     var p=(vh-rect.top)/(vh+rect.height);
     p=Math.max(0,Math.min(1,p));
-    var maxTop=journey.offsetHeight-8-23;
-    plane.style.top=(8+p*Math.max(0,maxTop-8))+"px";
+    var ph=plane.offsetHeight||30;
+    var maxTop=journey.offsetHeight-8-ph;
+    var top=8+p*Math.max(0,maxTop-8);
+    plane.style.top=top+"px";
+    var cy=top+ph/2;
+    journey.style.setProperty("--plane-y",(cy-8)+"px");
+    if(reduced){ plane.style.transform=""; return; }
+    var stops=journey.querySelectorAll(".stop");
+    var best=null,bestSy=0,bestD=1e9;
+    for(var i=0;i<stops.length;i++){
+      var sy=stops[i].offsetTop+26;
+      var d=Math.abs(cy-sy);
+      if(d<bestD){bestD=d;best=stops[i];bestSy=sy;}
+    }
+    var R=78;
+    if(best&&bestD<R){
+      var t=(cy-bestSy)/R;
+      var c=Math.cos(t*Math.PI/2), sn=Math.sin(t*Math.PI/2);
+      plane.style.transform="translate("+(22*c).toFixed(1)+"px,"+(-10*c).toFixed(1)+"px) rotate("+(-20*sn).toFixed(1)+"deg) scale("+(1+0.15*c).toFixed(3)+")";
+      if(bestD<30){best.classList.add("flyover");}else{best.classList.remove("flyover");}
+    }else{
+      plane.style.transform="";
+    }
+    for(var j=0;j<stops.length;j++){ if(stops[j]!==best){stops[j].classList.remove("flyover");} }
   }
   var planeTicking=false;
   function onPlaneScroll(){
