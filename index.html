@@ -734,8 +734,9 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     if(!planeCache.ready||planeCache.jh!==journey.offsetHeight){ refreshPlaneCache(journey); }
     var rect=journey.getBoundingClientRect();
     var vh=window.innerHeight||document.documentElement.clientHeight;
-    var p=(vh-rect.top)/(vh+rect.height);
-    p=Math.max(0,Math.min(1,p));
+    var sy=window.scrollY||window.pageYOffset||0;
+    var scrollEnd=Math.max(1,(rect.top+sy+planeCache.lastY)-vh*0.6);
+    var p=Math.max(0,Math.min(1,sy/scrollEnd));
     var ph=planeCache.ph;
     var minTop=planeCache.firstY-ph/2, maxTop=planeCache.lastY-ph/2;
     var top=minTop+p*Math.max(0,maxTop-minTop);
