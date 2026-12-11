@@ -74,8 +74,9 @@
   /* Journey line */
   .journey{position:relative;margin-top:8px;padding-left:34px}
   .journey::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--green);-webkit-mask-image:radial-gradient(circle 62px at 1.5px var(--plane-y,-999px),transparent 0,transparent 30px,#000 62px);mask-image:radial-gradient(circle 62px at 1.5px var(--plane-y,-999px),transparent 0,transparent 30px,#000 62px)}
-  .route-plane{position:absolute;left:-3px;top:8px;width:30px;height:30px;color:var(--ink);z-index:2;pointer-events:none}
-  .route-plane svg{width:100%;height:100%;display:block;transform:rotate(180deg);filter:drop-shadow(0 1px 2px rgba(27,42,58,.45))}
+  .route-plane{position:absolute;left:-3px;top:0;width:30px;height:30px;color:var(--ink);z-index:2;pointer-events:none;will-change:transform}
+  .route-plane svg{width:100%;height:100%;display:block;transform:rotate(180deg);filter:drop-shadow(0 1px 2px rgba(27,42,58,.45));transition:transform .45s ease}
+  .route-plane.up svg{transform:rotate(0deg)}
   .stop.flyover::before{animation:dotPop .55s ease}
   .stop.flyover::after{content:"";position:absolute;left:-34px;top:18px;width:16px;height:16px;border-radius:50%;border:2px solid var(--stamp);animation:ringOut .8s ease-out both;pointer-events:none}
   @keyframes dotPop{50%{transform:scale(1.4)}}
@@ -689,7 +690,7 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     if(!el||typeof L==="undefined"){ return; }
     el.innerHTML="";
     routeMap=L.map("map-real",{scrollWheelZoom:false}).setView([16.2,107.8],6);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(routeMap);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(routeMap);
     var pts=[[21.0278,105.8342],[18.7,105.7],[16.5,107.6],[16.0544,108.2022],[13.8,109.2],[12.2,109.2],[10.8,107.0],[10.8231,106.6297]];
     L.polyline(pts,{color:"#FFFFFF",weight:7,opacity:0.9}).addTo(routeMap);
     L.polyline(pts,{color:"#B3402E",weight:4}).addTo(routeMap);
@@ -711,39 +712,61 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     });
     routeMap.fitBounds(L.polyline(pts).getBounds().pad(0.12));
   }
+  var planeCache={ready:false,jh:0,ph:30,firstY:8,lastY:0,stops:[],stopEls:[]};
+  var lastPlaneTop=null,lastDir=1;
+  function refreshPlaneCache(journey){
+    var els=journey.querySelectorAll(".stop");
+    var list=[];
+    for(var i=0;i<els.length;i++){ list.push(els[i].offsetTop+26); }
+    planeCache.stops=list;
+    planeCache.stopEls=els;
+    planeCache.ph=document.querySelector(".route-plane").offsetHeight||30;
+    planeCache.firstY=list.length?list[0]:8;
+    planeCache.lastY=list.length?list[list.length-1]:journey.offsetHeight-8;
+    planeCache.jh=journey.offsetHeight;
+    planeCache.ready=true;
+  }
   function updateRoutePlane(){
     var journey=document.getElementById("itinerario");
     var plane=document.querySelector(".route-plane");
     if(!journey||!plane) return;
     if(document.body.getAttribute("data-screen")!=="ruta"){ return; }
+    if(!planeCache.ready||planeCache.jh!==journey.offsetHeight){ refreshPlaneCache(journey); }
     var rect=journey.getBoundingClientRect();
     var vh=window.innerHeight||document.documentElement.clientHeight;
     var p=(vh-rect.top)/(vh+rect.height);
     p=Math.max(0,Math.min(1,p));
-    var ph=plane.offsetHeight||30;
-    var maxTop=journey.offsetHeight-8-ph;
-    var top=8+p*Math.max(0,maxTop-8);
-    plane.style.top=top+"px";
+    var ph=planeCache.ph;
+    var minTop=planeCache.firstY-ph/2, maxTop=planeCache.lastY-ph/2;
+    var top=minTop+p*Math.max(0,maxTop-minTop);
     var cy=top+ph/2;
     journey.style.setProperty("--plane-y",(cy-8)+"px");
     if(reduced){ plane.style.transform=""; return; }
-    var stops=journey.querySelectorAll(".stop");
-    var best=null,bestSy=0,bestD=1e9;
-    for(var i=0;i<stops.length;i++){
-      var sy=stops[i].offsetTop+26;
-      var d=Math.abs(cy-sy);
-      if(d<bestD){bestD=d;best=stops[i];bestSy=sy;}
+    var dir=lastDir;
+    if(lastPlaneTop!==null){
+      if(top<lastPlaneTop-0.6){ dir=-1; }
+      else if(top>lastPlaneTop+0.6){ dir=1; }
     }
-    var R=78;
-    if(best&&bestD<R){
+    if(p<=0.001){ dir=1; }
+    lastPlaneTop=top; lastDir=dir;
+    plane.classList.toggle("up",dir<0);
+    var list=planeCache.stops, els=planeCache.stopEls;
+    var best=-1,bestSy=0,bestD=1e9;
+    for(var i=0;i<list.length;i++){
+      var d=Math.abs(cy-list[i]);
+      if(d<bestD){bestD=d;bestSy=list[i];best=i;}
+    }
+    var R=110;
+    if(best>=0&&bestD<R){
       var t=(cy-bestSy)/R;
       var c=Math.cos(t*Math.PI/2), sn=Math.sin(t*Math.PI/2);
-      plane.style.transform="translate("+(22*c).toFixed(1)+"px,"+(-10*c).toFixed(1)+"px) rotate("+(-20*sn).toFixed(1)+"deg) scale("+(1+0.15*c).toFixed(3)+")";
-      if(bestD<30){best.classList.add("flyover");}else{best.classList.remove("flyover");}
+      var dx=18*c, dy=-8*c, bank=-14*sn*dir, sc=1+0.12*c;
+      plane.style.transform="translate3d("+dx.toFixed(1)+"px,"+(top+dy).toFixed(1)+"px,0) rotate("+bank.toFixed(1)+"deg) scale("+sc.toFixed(3)+")";
+      if(bestD<30){els[best].classList.add("flyover");}else{els[best].classList.remove("flyover");}
     }else{
-      plane.style.transform="";
+      plane.style.transform="translate3d(0,"+top.toFixed(1)+"px,0)";
     }
-    for(var j=0;j<stops.length;j++){ if(stops[j]!==best){stops[j].classList.remove("flyover");} }
+    for(var j=0;j<els.length;j++){ if(j!==best){els[j].classList.remove("flyover");} }
   }
   var planeTicking=false;
   function onPlaneScroll(){
