@@ -159,6 +159,10 @@
     margin:0 0 12px;position:relative}
   .opt.cheap{border-color:var(--green)}
   .opt.min{border-width:2.5px;box-shadow:0 6px 16px rgba(27,42,58,.16)}
+  .buy{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;
+    background:var(--ink);color:var(--paper);border-radius:10px;text-decoration:none;
+    font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:.92rem}
+  .buy:active{opacity:.85}
   .opt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .opt .price{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:700;line-height:1}
   .opt .price small{font-size:.75rem;color:var(--pencil);font-weight:500}
@@ -179,17 +183,22 @@
   .opt-src{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--pencil);margin-top:8px}
   .empty{border:2px dashed var(--pencil);border-radius:10px;padding:26px;text-align:center;color:var(--pencil)}
   /* Bottom tab bar (app) */
-  .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);
-    border-top:2px solid var(--ink);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
+  .tabbar{position:fixed;left:12px;right:12px;max-width:976px;margin-left:auto;margin-right:auto;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(244,239,230,.55);
+    -webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.06);
+    backdrop-filter:blur(22px) saturate(1.8) brightness(1.06);
+    border:1px solid rgba(255,255,255,.65);border-radius:28px;
+    box-shadow:0 10px 32px rgba(27,42,58,.20),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(27,42,58,.05);
+    padding:4px 2px;display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
   .tab{min-height:56px;border:0;background:none;color:var(--ink);font-family:Archivo,system-ui,sans-serif;
     font-size:.68rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:3px;cursor:pointer;padding:6px 2px}
   .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .tab[aria-current="true"]{color:var(--stamp);font-weight:700}
-  .tab:active{background:var(--paper)}
+  .tab:active{background:rgba(255,255,255,.4);border-radius:20px}
   /* "Más" sheet */
-  .sheet{position:fixed;left:0;right:0;bottom:64px;background:var(--paper);border-top:2px solid var(--ink);
+  .sheet{position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:2px solid var(--ink);
     box-shadow:0 -4px 0 rgba(27,42,58,.15);z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
   .sheet h3{margin:0 0 4px;font-size:.95rem}
   .sheet p{margin:0 0 10px;font-size:.84rem;color:var(--pencil)}
@@ -534,6 +543,34 @@ function badgeClass(e){
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 var MIN_VIABLE = Math.min.apply(null, DATA.filter(function(r){ return r[16]==="Viable" && typeof r[9]==="number"; }).map(function(r){ return r[9]; }));
+function buyUrl(r){
+  var web=r[1], dep=r[6], ret=r[7];
+  var dest="HAN", retFrom="BCN";
+  if(r[2]==="Open-jaw"){ dest="HAN"; retFrom="SGN"; }
+  else{
+    var parts=String(r[3]).split("-");
+    if(parts.length>=2){ dest=parts[1]; }
+  }
+  var yy=function(x){ return x.slice(2,4)+x.slice(5,7)+x.slice(8,10); };
+  if(web==="Google Flights"){
+    var q=r[2]==="Open-jaw"
+      ? "Flights to "+dest+" from BCN on "+dep+", Flights to BCN from "+retFrom+" on "+ret
+      : "Flights to "+dest+" from BCN on "+dep+" through "+ret;
+    return "https://www.google.com/travel/flights?q="+encodeURIComponent(q);
+  }
+  if(web==="Kayak") return "https://www.kayak.es/flights/BCN-"+dest+"/"+dep+"/"+ret+"/1adults?sort=price_a";
+  if(web==="Momondo") return "https://www.momondo.es/flight-search/BCN-"+dest+"/"+dep+"/"+ret+"/1adults";
+  if(web==="Skyscanner") return "https://www.skyscanner.es/transporte/vuelos/bcn/"+dest.toLowerCase()+"/"+yy(dep)+"/"+yy(ret)+"/?adultsv2=1&cabinclass=economy&rtn=1";
+  if(web==="Trip.com"){
+    var slug={HAN:"hanoi",SGN:"ho-chi-minh-city",DAD:"da-nang"}[dest]||"hanoi";
+    return "https://www.trip.com/flights/barcelona-to-"+slug+"/airfares-bcn-"+dest.toLowerCase()+"/";
+  }
+  if(web==="Agoda") return "https://www.agoda.com/flights";
+  return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights to "+dest+" from BCN on "+dep+" through "+ret);
+}
+function buyBtn(r){
+  return '<a class="buy" href="'+buyUrl(r)+'" target="_blank" rel="noopener">Comprar en '+esc(r[1])+'</a>';
+}
 function rowHtml(r){
   var rutaTxt = r[2]==="Open-jaw" ? "BCN → HAN · SGN → BCN" : r[3].split("-").join(" → ");
   var minCls = r[9]===MIN_VIABLE ? " min" : "";
@@ -552,6 +589,7 @@ function rowHtml(r){
     +'</div>'
     +(r[17]?'<div class="opt-notes">'+esc(r[17])+'</div>':"")
     +'<div class="opt-src">Visto en <b>'+esc(r[1])+'</b> · consulta del '+esc(r[0])+'</div>'
+    +buyBtn(r)
     +'</article>';
   return h;
 
@@ -585,7 +623,7 @@ function rowHtml(r){
       +'<div class="price'+(r[9]===MIN_VIABLE?" min":"")+'">'+fmtPrecio(r[9])+'</div>'
       +'<div class="det">'+esc(rutaTxt)+'<br>'+fmtFecha(r[6])+' → '+fmtFecha(r[7])+' · '+r[8]+' noches<br>'
       +esc(r[10])+' · ida '+esc(r[14])+' · escala '+esc(r[12])+'</div>'
-      +'<div class="pts">'+c.puntos+' puntos · '+fmtPrecio(r[9])+(c.pen>0?' + '+c.pen+' € por tiempo':'')+'</div></article>';
+      +'<div class="pts">'+c.puntos+' puntos · '+fmtPrecio(r[9])+(c.pen>0?' + '+c.pen+' € por tiempo':'')+'</div>'+buyBtn(r)+'</article>';
   }).join("");
   document.getElementById("top-valor").innerHTML=html;
 })();
