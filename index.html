@@ -93,6 +93,10 @@
   .stop.c-dad .city{color:var(--c-dad)}
   .stop.c-sgn::before{background:var(--c-sgn);outline-color:var(--c-sgn)}
   .stop.c-sgn .city{color:var(--c-sgn)}
+.stop.c-nb::before{background:#6B7F3E;outline-color:#6B7F3E}
+.stop.c-nb .city{color:#6B7F3E}
+.stop.c-hue::before{background:#6E3550;outline-color:#6E3550}
+.stop.c-hue .city{color:#6E3550}
   .stop .sub{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
   .journey .ticket{margin-left:0}
   .local-note{font-family:Caveat,cursive;font-size:1.2rem;color:var(--pencil);margin:6px 0 0;line-height:1.3}
@@ -118,6 +122,8 @@
   .plan .p-city.c-han{color:var(--green)}
   .plan .p-city.c-dad{color:var(--c-dad)}
   .plan .p-city.c-sgn{color:var(--c-sgn)}
+.c-nb{color:#6B7F3E}
+.c-hue{color:#6E3550}
   .plan h3{margin:6px 0 4px;font-size:1.05rem}
   .plan .p-desc{font-size:.9rem;line-height:1.5;margin:0 0 8px}
   .plan .p-price{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--pencil)}
@@ -233,7 +239,7 @@
 <header>
   <div class="route">BCN &rarr; HAN &middot; SGN &middot; DAD</div>
   <h1 class="epic">Las leyendas se van a <span class="red">Vietnam.</span></h1>
-  <p class="hand">&darr; de norte a sur, tres ciudades</p>
+  <p class="hand">&darr; de norte a sur, cinco paradas</p>
   <p>Ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de <strong>19 a 23 noches</strong>, 1 adulto en turista. Precios comprobados <strong>seis veces al d&iacute;a</strong> en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
   <p class="updated">Actualizado: 11 dic 2026, 11:08</p>
 </header>
@@ -287,7 +293,7 @@
       </div>
     </article>
 
-    <div class="stop c-han"><div class="city">Han&oacute;i</div><div class="sub">NORTE &middot; LLEGADA 27 JUN 2027</div></div>
+    <div class="stop c-han"><div class="city">Han&oacute;i</div><div class="sub">NORTE &middot; 4 NOCHES</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
@@ -298,16 +304,48 @@
 
     <article class="ticket blank">
       <div class="t-inner">
-        <div class="t-kind">Vuelo interno &middot; Han&oacute;i &rarr; Da Nang</div>
-        <p class="t-note">Sin datos a&uacute;n &mdash; vuelo interno sin buscar todav&iacute;a</p>
+        <div class="t-kind">Traslado &middot; Han&oacute;i &rarr; Ninh Binh</div>
+        <p class="t-note">Sin datos a&uacute;n &mdash; traslado por tierra sin buscar todav&iacute;a</p>
       </div>
     </article>
 
-    <div class="stop c-dad"><div class="city">Da Nang</div><div class="sub">CENTRO &middot; FECHAS SIN DECIDIR</div></div>
+    <div class="stop c-nb"><div class="city">Ninh Binh</div><div class="sub">NORTE &middot; 2 NOCHES</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
-        <div class="t-kind">Alojamiento &middot; Da Nang</div>
+        <div class="t-kind">Alojamiento &middot; Ninh Binh</div>
+        <p class="t-note">Alojamiento &mdash; sin decidir</p>
+      </div>
+    </article>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Traslado &middot; Ninh Binh &rarr; Hu&eacute;</div>
+        <p class="t-note">Sin datos a&uacute;n &mdash; tren o vuelo interno sin buscar todav&iacute;a</p>
+      </div>
+    </article>
+
+    <div class="stop c-hue"><div class="city">Hu&eacute;</div><div class="sub">CENTRO &middot; 3 NOCHES</div></div>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Alojamiento &middot; Hu&eacute;</div>
+        <p class="t-note">Alojamiento &mdash; sin decidir</p>
+      </div>
+    </article>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Traslado &middot; Hu&eacute; &rarr; Hoi An</div>
+        <p class="t-note">Sin datos a&uacute;n &mdash; tren a Da Nang o carretera, sin buscar todav&iacute;a</p>
+      </div>
+    </article>
+
+    <div class="stop c-dad"><div class="city">Hoi An (Da Nang)</div><div class="sub">CENTRO &middot; 6 NOCHES</div></div>
+
+    <article class="ticket blank">
+      <div class="t-inner">
+        <div class="t-kind">Alojamiento &middot; Hoi An</div>
         <p class="t-note">Alojamiento &mdash; sin decidir</p>
       </div>
     </article>
@@ -319,7 +357,7 @@
       </div>
     </article>
 
-    <div class="stop c-sgn"><div class="city">Ho Chi Minh</div><div class="sub">SUR &middot; FECHAS SIN DECIDIR</div></div>
+    <div class="stop c-sgn"><div class="city">Ho Chi Minh</div><div class="sub">SUR &middot; 6 NOCHES</div></div>
 
     <article class="ticket blank">
       <div class="t-inner">
@@ -347,7 +385,7 @@
 
     <div class="stop c-bcn"><div class="city">Barcelona</div><div class="sub">VUELTA &middot; 20 JUL 2027</div></div>
   </div>
-  <p class="local-note">La marca de confirmado es solo local, para organizaros: no es una reserva real.</p>
+  <p class="local-note">Noches por parada: propuesta inicial (4+2+3+6+6 = 21), sin decidir. La marca de confirmado es solo local, para organizaros: no es una reserva real.</p>
 
   <h2 id="mapa">Mapa de la ruta</h2>
   <div class="map-real" id="map-real"><p class="map-loading">Cargando el mapa…</p></div>
@@ -375,20 +413,29 @@
         <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
       </div>
     </article>
-    <article class="ticket plan" data-plan="hoian">
+    <article class="ticket plan" data-plan="tamcoc">
       <div class="t-inner">
-        <div class="p-city c-dad">Da Nang</div>
-        <h3>Hoi An</h3>
-        <p class="p-desc">Casco antiguo de farolillos, a un paso de Da Nang. Para una tarde y una noche.</p>
+        <div class="p-city c-nb">Ninh Binh</div>
+        <h3>Tam Coc en barca</h3>
+        <p class="p-desc">Paseo en barca entre arrozales y karst. El Ha Long de tierra adentro.</p>
         <div class="p-price">Precio: sin datos a&uacute;n</div>
         <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
       </div>
     </article>
     <article class="ticket plan" data-plan="hue">
       <div class="t-inner">
-        <div class="p-city c-dad">Da Nang</div>
+        <div class="p-city c-hue">Hu&eacute;</div>
         <h3>Hu&eacute;, la ciudad imperial</h3>
-        <p class="p-desc">Ciudadela y tumbas de los emperadores, excursi&oacute;n desde Da Nang o Hoi An.</p>
+        <p class="p-desc">Ciudadela y tumbas de los emperadores. Parada del itinerario, entre Ninh Binh y Hoi An.</p>
+        <div class="p-price">Precio: sin datos a&uacute;n</div>
+        <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
+      </div>
+    </article>
+    <article class="ticket plan" data-plan="hoian">
+      <div class="t-inner">
+        <div class="p-city c-dad">Hoi An</div>
+        <h3>Hoi An</h3>
+        <p class="p-desc">Casco antiguo de farolillos y playa. Parada del itinerario, junto a Da Nang.</p>
         <div class="p-price">Precio: sin datos a&uacute;n</div>
         <div class="votes"><button type="button" data-vote="-1" aria-label="Quitar un voto">&minus;</button><span class="num" data-count>0</span><button type="button" data-vote="1" aria-label="Añadir un voto">+</button><span style="font-size:.85rem">votos</span></div>
       </div>
@@ -733,19 +780,22 @@ document.querySelectorAll("[data-confirm]").forEach(function(btn){
     el.innerHTML="";
     routeMap=L.map("map-real",{scrollWheelZoom:false}).setView([16.2,107.8],6);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(routeMap);
-    var pts=[[21.0278,105.8342],[18.7,105.7],[16.5,107.6],[16.0544,108.2022],[13.8,109.2],[12.2,109.2],[10.8,107.0],[10.8231,106.6297]];
+    var pts=[[21.0278,105.8342],[20.2506,105.9745],[18.7,105.7],[16.4637,107.5909],[16.0544,108.2022],[15.8801,108.3380],[13.8,109.2],[12.2,109.2],[10.8,107.0],[10.8231,106.6297]];
     L.polyline(pts,{color:"#FFFFFF",weight:7,opacity:0.9}).addTo(routeMap);
     L.polyline(pts,{color:"#B3402E",weight:4}).addTo(routeMap);
     var stops=[
-      {c:[21.0278,105.8342],col:"#1E5C46",t:"<b>Hanói</b><br>Propuesta: 7 noches<br>BCN → HAN · 649 € Etihad"},
-      {c:[16.0544,108.2022],col:"#2F6B7A",t:"<b>Da Nang</b><br>Propuesta: 6 noches"},
-      {c:[10.8231,106.6297],col:"#A67C2E",t:"<b>Ho Chi Minh</b><br>Propuesta: 8 noches<br>SGN → BCN · open-jaw 816 €"}
+      {c:[21.0278,105.8342],col:"#1E5C46",t:"<b>Hanói</b><br>Propuesta: 4 noches<br>BCN → HAN · 649 € Etihad"},
+      {c:[20.2506,105.9745],col:"#6B7F3E",t:"<b>Ninh Binh</b><br>Propuesta: 2 noches"},
+      {c:[16.4637,107.5909],col:"#6E3550",t:"<b>Hue</b><br>Propuesta: 3 noches"},
+      {c:[15.8801,108.3380],col:"#2F6B7A",t:"<b>Hoi An (Da Nang)</b><br>Propuesta: 6 noches"},
+      {c:[10.8231,106.6297],col:"#A67C2E",t:"<b>Ho Chi Minh</b><br>Propuesta: 6 noches<br>SGN → BCN · open-jaw 816 €"}
     ];
     stops.forEach(function(st){
       L.circleMarker(st.c,{radius:8,fillColor:st.col,color:"#fff",weight:2,fillOpacity:1}).addTo(routeMap).bindPopup(st.t);
     });
     var airports=[
       {c:[21.2145,105.8039],t:"<b>Aeropuerto de Hanói · Noi Bai (HAN)</b><br>Llegada"},
+      {c:[16.0439,108.1994],t:"<b>Aeropuerto de Da Nang (DAD)</b><br>Vuelo interno a Ho Chi Minh"},
       {c:[10.8188,106.6520],t:"<b>Aeropuerto de Ho Chi Minh · Tan Son Nhat (SGN)</b><br>Vuelta"}
     ];
     var planeSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5C13 2.67 12.33 2 11.5 2S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
