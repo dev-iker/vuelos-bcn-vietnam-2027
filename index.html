@@ -146,7 +146,8 @@
   .screen{display:none}
   .screen.active{display:block}
   .screen.slide-in{display:block;position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;
-    background:var(--paper);overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px}
+    max-width:640px;margin-left:auto;margin-right:auto;
+    background:var(--paper);overflow-y:auto;overscroll-behavior:contain;padding:0 16px 96px}
   header{display:none}
   body[data-screen="inicio"] header{display:block}
   /* Pills */
