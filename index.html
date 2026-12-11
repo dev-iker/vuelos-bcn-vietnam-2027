@@ -192,21 +192,27 @@
   .opt-src{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--pencil);margin-top:8px}
   .empty{border:2px dashed var(--pencil);border-radius:10px;padding:26px;text-align:center;color:var(--pencil)}
   /* Bottom tab bar (app) */
-  .tabbar{position:fixed;left:12px;right:12px;max-width:976px;margin-left:auto;margin-right:auto;
+  .tabbar{position:fixed;left:14px;right:14px;max-width:976px;margin-left:auto;margin-right:auto;
     bottom:10px;
     touch-action:pan-y;-webkit-user-select:none;user-select:none;
-    background:rgba(244,239,230,.55);
-    -webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.06);
-    backdrop-filter:blur(22px) saturate(1.8) brightness(1.06);
-    border:1px solid rgba(255,255,255,.65);border-radius:28px;
-    box-shadow:0 10px 32px rgba(27,42,58,.20),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(27,42,58,.05);
-    padding:4px 2px;display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
-  .tab{min-height:56px;border:0;background:none;color:var(--ink);font-family:Archivo,system-ui,sans-serif;
-    font-size:.68rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:3px;cursor:pointer;padding:6px 2px}
-  .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .tab[aria-current="true"]{color:var(--stamp);font-weight:700}
-  .tab:active{background:rgba(255,255,255,.4);border-radius:20px}
+    background:rgba(244,239,230,.78);
+    -webkit-backdrop-filter:blur(18px) saturate(1.15) brightness(1.03);
+    backdrop-filter:blur(18px) saturate(1.15) brightness(1.03);
+    border:1px solid rgba(27,42,58,.10);border-radius:26px;
+    box-shadow:0 12px 36px rgba(27,42,58,.22),0 2px 8px rgba(27,42,58,.12),inset 0 1px 0 rgba(255,255,255,.8);
+    padding:5px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;z-index:10}
+  .tab{position:relative;min-height:56px;border:0;background:transparent;color:rgba(27,42,58,.55);font-family:Archivo,system-ui,sans-serif;
+    font-size:.66rem;font-weight:600;letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;cursor:pointer;padding:6px 2px 9px;border-radius:21px;
+    transition:background-color .3s ease,color .3s ease}
+  .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+  .tab[aria-current="true"]{background:var(--ink);color:var(--paper);font-weight:700;box-shadow:0 4px 14px rgba(27,42,58,.30)}
+.tab[aria-current="true"] svg{transform:scale(1.06)}
+.tab[aria-current="true"]::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--stamp)}
+  .tab:active{background:rgba(27,42,58,.08)}
+.tab[aria-current="true"]:active{background:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.tab,.tab svg{transition:none}}
   /* "Más" sheet */
   .sheet{position:fixed;left:0;right:0;bottom:82px;background:var(--paper);border-top:2px solid var(--ink);
     box-shadow:0 -4px 0 rgba(27,42,58,.15);z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
@@ -240,7 +246,7 @@
   <div class="route">BCN &rarr; HAN &middot; SGN &middot; DAD</div>
   <h1 class="epic">Las leyendas se van a <span class="red">Vietnam.</span></h1>
   <p class="hand">&darr; de norte a sur, cinco paradas</p>
-  <p>Ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de <strong>19 a 23 noches</strong>, 1 adulto en turista. Precios comprobados <strong>seis veces al d&iacute;a</strong> en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
+  <p>Ida entre el 27 de junio y el 10 de julio de 2027, vuelta antes del 2 de agosto, estancias de <strong>19 a 23 noches</strong>, 3 adultos en turista. Precios comprobados <strong>seis veces al d&iacute;a</strong> en Skyscanner, Google Flights, Kayak, Momondo, Agoda y Trip.com.</p>
   <p class="updated">Actualizado: 11 dic 2026, 11:08</p>
 </header>
 
@@ -609,9 +615,9 @@ function buyUrl(r){
       : "Flights to "+dest+" from BCN on "+dep+" through "+ret;
     return "https://www.google.com/travel/flights?q="+encodeURIComponent(q);
   }
-  if(web==="Kayak") return "https://www.kayak.es/flights/BCN-"+dest+"/"+dep+"/"+ret+"/1adults?sort=price_a";
-  if(web==="Momondo") return "https://www.momondo.es/flight-search/BCN-"+dest+"/"+dep+"/"+ret+"/1adults";
-  if(web==="Skyscanner") return "https://www.skyscanner.es/transporte/vuelos/bcn/"+dest.toLowerCase()+"/"+yy(dep)+"/"+yy(ret)+"/?adultsv2=1&cabinclass=economy&rtn=1";
+  if(web==="Kayak") return "https://www.kayak.es/flights/BCN-"+dest+"/"+dep+"/"+ret+"/3adults?sort=price_a";
+  if(web==="Momondo") return "https://www.momondo.es/flight-search/BCN-"+dest+"/"+dep+"/"+ret+"/3adults";
+  if(web==="Skyscanner") return "https://www.skyscanner.es/transporte/vuelos/bcn/"+dest.toLowerCase()+"/"+yy(dep)+"/"+yy(ret)+"/?adultsv2=3&cabinclass=economy&rtn=1";
   if(web==="Trip.com"){
     var slug={HAN:"hanoi",SGN:"ho-chi-minh-city",DAD:"da-nang"}[dest]||"hanoi";
     return "https://www.trip.com/flights/barcelona-to-"+slug+"/airfares-bcn-"+dest.toLowerCase()+"/";
